@@ -9,7 +9,7 @@ D1,1,LED 0603,LED_0603_1608Metric,Bottom (ADS side),Active-low: anode to DVDD; G
 J1,1,1x7 2.54 mm socket/header for XIAO (D0-D6),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
 J2,1,1x7 2.54 mm socket/header for XIAO (5V..D7),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
 J3,1,2x7 2.54 mm right-angle pin header (or 2x6 RA on pins 1-12 + 1x2 RA on pins 13/14),PinHeader_2x07_P2.54mm_Horizontal,Bottom (ADS side),
-JP1-JP5,0,solder jumpers (no part),SJ2,Top (XIAO side),Ship open
+JP1-JP6,0,solder jumpers (no part),SJ2 (JP6: 3-pad SJ3),Top (XIAO side),Ship open. JP6 selects where the unused channel 5-8 inputs go: AVDD or GUARD
 R1,1,10k,R_0603_1608Metric,Bottom (ADS side),CS pull-up (bottom side since R2.3)
 R2,1,1M,R_0603_1608Metric,Top (XIAO side),Omit on the 2nd board of a stack
 R3,1,100k,R_0603_1608Metric,Top (XIAO side),Guard feed from BIASOUT (with C10: ~0.7 Hz low-pass). Omit on the 2nd board of a stack

@@ -2,7 +2,7 @@
 
 **R1** is the [ADS1299 2-layer R2.3](../xiao_ads1299_2L) board rebuilt for the **ADS1299-4** (4 channels, same TQFP-64 package). Every channel now has its own positive and negative input on the output header. The negative inputs are no longer tied to SRB1 on the board.
 
-Everything else is the same as R2.3:
+Apart from the input routing and JP6, everything is the same as R2.3:
 - Placement, decoupling, power, SPI/CS/DRDY/CLK routing.
 - Solder jumpers, guard and ground fill.
 - The stacking scheme, and the shape and position of J3.
@@ -13,16 +13,17 @@ The CPL file is unchanged from R2.3, apart from its name.
 
 - **U1:** ADS1299-4PAG (tray) or ADS1299-4PAGR (reel, LCSC **C2651574**).
 - **Differential inputs:** chip pins 16 down to 9 (IN1P, IN1N … IN4P, IN4N) go to J3 pins 1–8 in the same order. Each channel takes one header column: P on the inner row, N on the outer row. The traces keep R2.3's diagonals on the bottom layer, under guard copper on both layers, with no vias.
-- **Unused inputs:** pins 1–8 (IN8N … IN5P, channels 5–8 on the 8-channel part) are tied to **AVDD**, as TI's datasheet asks: *"Connect unused analog inputs directly to AVDD."* They join a short bus under the chip, which links to the AVDD trace inside the pad ring.
-- **SRB1:** it still comes out on J3 pin 9, but now runs on the top layer. It leaves pin 17 through a via beside the chip, then runs 0.4 mm alongside SRB2's diagonal and drops straight into J3 pin 9. Nothing on the board connects it to the negative inputs. The top-side guard under the input header pins is still one solid pour.
+- **Unused inputs and JP6:** pins 1–8 (IN8N … IN5P, channels 5–8 on the 8-channel part) join a short bus under the chip. The bus goes to the centre pad of **JP6**, a 3-pad solder jumper on the top side between C10 and R2. Bridge the centre pad to the pad marked **AV** for AVDD, which is what TI's datasheet asks: *"Connect unused analog inputs directly to AVDD."* Bridge it to the pad marked **G** for the guard. Like every jumper on the board, JP6 ships open, so a board with JP6 left open has the unused inputs floating. That gives three cases to compare; see [Testing the unused-input options](#testing-the-unused-input-options).
+- **SRB1 and SRB2:** both leave the chip through vias beside pins 17/18. On the top layer they run straight across, just below C10, toward R2. Before R2 they turn down over the unused-input side of the chip (pins 1–8). Then they drop through two vias to the bottom layer, in the area channels 5–8 used to occupy, and reach J3 pins 9 and 10 from there. No SRB copper runs over or under any active input trace, and nothing on the board connects SRB1 to the negative inputs. The two lines are 0.7 mm apart, so guard copper fills between them.
+- **Guard fill:** both guard pours now use the smallest clearance and width the fab supports (0.15 mm), so they reach into every gap of 0.45 mm or more. The top-side guard is one 136 mm² pour over the whole input field. On the bottom, three strips between input traces and the freed channel 5–8 area each have their own guard via, so none of them is left floating. Only the narrowest strips next to the J3 pads, where no via fits, stay bare.
 - **Silkscreen:** the bottom-side header labels read `1+ 2+ 3+ 4+` above the inner row and `1- 2- 3- 4-` below the outer row. The chip label reads ADS1299-4, and the title reads XIAO-ADS1299-4 R1.
-- **Bottom-side guard:** the area channels 5–8 used to occupy is now solid guard.
+- **C10's ground via** moved 0.6 mm left to make room for JP6, and the C2 and G/AV labels moved to suit.
 
 Checks:
 - The design-rule report shows no clearance errors and nothing unconnected. Its only entries are the same 25 library-footprint notes and 4 jumper-outline silk notes as R2.3.
 - `tools/check_via_in_pad.py` finds no via in any part pad.
 - Every trace is straight or at 45°.
-- Each of the three bottom-side guard pours connects to the guard through its own via.
+- Every guard pour piece connects to the guard through a via or the main pour.
 
 ## Output header J3 (2×7, 2.54 mm, right angle)
 
@@ -56,8 +57,9 @@ These are identical to R2.3.
 | JP4 | DRDY | DRDY to D0 (single board or board 1 only) |
 | JP2 | CLK | ADS CLK pin to D1, the shared clock (both boards of a stack) |
 | JP3 | EXT | CLKSEL to ground: external clock (board 2 only) |
+| JP6 | AV · G | unused inputs (pins 1–8): centre to AV = AVDD, centre to G = guard, open = floating |
 
-**Single board:** bridge JP1 and JP4.
+**Single board:** bridge JP1 and JP4, and JP6 to AV (TI's recommendation) unless you are testing the other options.
 
 ## XIAO pin use
 
@@ -82,6 +84,18 @@ This works on the XIAO nRF52840, nRF54L15 (where D8–D10 are SPIM00's high-spee
 - **Channels 5–8:** the ADS1299-4 has only channels 1–4, so only CH1SET–CH4SET are used.
 - **Bias drive:** select the channels that feed the bias amplifier in BIAS_SENSP and BIAS_SENSN, bits 0–3. Bias drive and the guard (R3 100 kΩ from BIASOUT, C10 2.2 µF to ground) work as on R2.3.
 - **Power:** typical power is about 5 mW per channel, so roughly 20–25 mW for the chip. That is about 4–5 mA from the 5 V supply.
+
+## Testing the unused-input options
+
+The datasheet doesn't say whether pins 1–8 connect to anything inside the ADS1299-4. Pin 8 sits 0.2 mm from pin 9 (IN4N), so channel 4 is where any difference should show.
+
+| JP6 | Unused inputs | Expected |
+|---|---|---|
+| centre–AV | AVDD (5 V) | TI's supported setting. 5 V sits next to IN4N, so flux left between pins 8 and 9 can add drift or noise on channel 4; wash the board after assembly. |
+| centre–G | guard (body DC level) | Pin 8 sits at almost the same voltage as IN4N, so there is almost no leakage path. Not tested by TI. |
+| open | floating | Unpredictable: the pins may drift. Mainly useful as a comparison. |
+
+To compare them, build boards with each setting and short channel 4's inputs. You can also use the internal input short (CH4SET MUX = 001). Compare channel 4's noise and offset with channels 1–3. Run each test twice: once on a freshly washed board, and once after a few hours in a humid room.
 
 ## Second board in a stack
 
