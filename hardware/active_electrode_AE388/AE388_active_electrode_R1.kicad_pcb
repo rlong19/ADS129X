@@ -148,7 +148,7 @@
   (footprint "R2" (layer "F.Cu")
     (tstamp 52e32a80-8700-4457-bcdc-10c91c8fd0a0)
     (at 0.21 -2)
-    (property "LCSC" "C850879")
+    (property "LCSC" "C478866")
     (attr smd)
     (fp_text reference "R2" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
@@ -227,7 +227,7 @@
   (footprint "R3" (layer "F.Cu")
     (tstamp f33784b7-bfbd-4734-abb5-2eeffa6ad8bd)
     (at 2.4 -0.637)
-    (property "LCSC" "C3968698")
+    (property "LCSC" "C2692738")
     (attr smd)
     (fp_text reference "R3" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
