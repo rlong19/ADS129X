@@ -9,7 +9,8 @@ D1,1,LED 0603,LED_0603_1608Metric,Bottom (ADS side),Active-low: anode to DVDD; G
 J1,1,1x7 2.54 mm socket/header for XIAO (D0-D6),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
 J2,1,1x7 2.54 mm socket/header for XIAO (5V..D7),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
 J3,1,2x8 2.54 mm right-angle pin header,PinHeader_2x08_P2.54mm_Horizontal (1.5 mm pads),Bottom (ADS side),Inputs: inner row IN1P-IN8P (pins 1-15 odd); outer row IN1N-IN8N (pins 2-16 even)
-J4,1,2x2 2.54 mm vertical pin header,PinHeader_2x02_P2.54mm_Vertical (1.5 mm pads),Bottom (ADS side),1 WCT; 2 RLD- (RLDINV); 3 RLD (RLDOUT); 4 GUARD
+J4,1,1x2 2.54 mm vertical pin header,PinHeader_1x02_P2.54mm_Vertical (1.5 mm pads),Bottom (ADS side),Left side above J3 columns 1-2: 1 RLD- (RLDINV); 2 GRD (GUARD). Link between stacked boards
+J5,1,1x2 2.54 mm vertical pin header,PinHeader_1x02_P2.54mm_Vertical (1.5 mm pads),Bottom (ADS side),Right side above J3 columns 7-8: 1 RLD (RLDOUT); 2 WCT
 JP1-JP5,0,solder jumpers (no part),SJ2,Top (XIAO side),Ship open
 R1,1,10k,R_0603_1608Metric,Bottom (ADS side),CS pull-up
 R2,1,1M,R_0603_1608Metric,Top (XIAO side),RLD feedback (RLDOUT to RLDINV). Omit on the 2nd board of a stack
