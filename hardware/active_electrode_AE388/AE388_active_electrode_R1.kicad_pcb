@@ -149,7 +149,7 @@
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 773a6858-ff1f-4fcf-8159-578259174c73)
     )
-    (fp_text value "1.8k 0.1% (0R = unity)" (at 0 0) (layer "F.Fab") hide
+    (fp_text value "1.0k 0.1% (0R = unity)" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 3fb26952-3960-45a2-a6f2-3436f4bab982)
     )

@@ -1,6 +1,6 @@
 # AE388 active electrode, R1
 
-A 12 mm round active EEG electrode, about the size of a 4 mm ECG snap. An OPA388 zero-drift op-amp sits on top. A 7.5 mm gold pad on the bottom takes a soldered snap (a male stud for snap-on dry or gel electrodes, or a female socket for disposable ECG electrodes). The same board builds either as a unity-gain buffer or as a gain-of-10 preamp.
+A 12 mm round active EEG electrode, about the size of a 4 mm ECG snap. An OPA388 zero-drift op-amp sits on top. A 7.5 mm gold pad on the bottom takes a soldered snap (a male stud for snap-on dry or gel electrodes, or a female socket for disposable ECG electrodes). The same board builds as a unity-gain buffer, or as a gain-of-6 (default) or gain-of-10 preamp.
 
 ![top and bottom](plots/AE388_active_electrode_R1_top_bottom.png)
 
@@ -16,12 +16,15 @@ U1 V+ = + (5 V),  V− = G (GND),  C1 1 µF decoupling
 | Build | R2 | R3 | Gain | Wires |
 |---|---|---|---|---|
 | Unity buffer | 0 Ω | not fitted | 1 | 3 (G, +, O) |
+| **Gain-6 preamp (default)** | 1.0 kΩ 0.1 % | 200 Ω 0.1 % | 6 | 4 (G, +, O, M) |
 | Gain-10 preamp | 1.8 kΩ 0.1 % | 200 Ω 0.1 % | 10 | 4 (G, +, O, M) |
 
-- **Gain 10** is for the ADS1298. It lowers that chip's effective noise to about ADS1299 level (about 0.17 µVrms per channel at 500 SPS, with PGA 6). With an ADS1299, use unity gain, because extra gain doesn't improve on its own noise.
-- **Gain matching:** at gain 10 every electrode, the reference included, must use the same 0.1 % resistors. Any mismatch turns leftover common mode into a differential signal.
-- **Input range:** at gain 10 with PGA 6, the range at the electrode is ±67 mV. That's fine for gel Ag/AgCl electrodes. Dry electrodes can have larger DC offsets, so use unity gain with them.
-- **VM (mid-supply):** for gain 10, VM must be one quiet mid-supply shared by all electrodes. A 2 × 10 kΩ divider from 5 V with 10 µF to ground, at the board end, works. Its noise is common to every electrode and cancels in each differential channel.
+- **Gain 6 (default)** is for the ADS1298. Set its PGA to 4 or 6 in firmware. Total input-referred noise at 500 SPS is about 0.20 µVrms at PGA 6 (±111 mV range at the electrode) or about 0.22 µVrms at PGA 4 (±167 mV), which is ADS1299 level. The preamp can swing ±400 mV before saturating, so the ADS1298 always clips first, and the electrode recovers cleanly from artefacts.
+- **Gain 10** gets about 0.19 µVrms at PGA 6, but only ±67 mV of range, and the preamp saturates at ±240 mV. Use it only with low-offset gel electrodes.
+- **With an ADS1299,** use unity gain, because extra gain doesn't improve on its own noise.
+- **Gain matching:** in either gain build, every electrode, the reference included, must use the same 0.1 % resistors. Any mismatch turns leftover common mode into a differential signal.
+- **Input range:** gel Ag/AgCl offsets of tens of mV fit any of these settings. For dry electrodes, use gain 6 with PGA 4 (±167 mV), or unity gain.
+- **VM (mid-supply):** for either gain build, VM must be one quiet mid-supply shared by all electrodes. A 2 × 10 kΩ divider from 5 V with 10 µF to ground, at the board end, works. Its noise is common to every electrode and cancels in each differential channel.
 - **No bias resistor:** the input relies on the body being held near mid-supply by the RLD electrode.
 
 ## Guarding
