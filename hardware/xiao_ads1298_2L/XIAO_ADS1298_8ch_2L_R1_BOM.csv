@@ -1,0 +1,20 @@
+Refs,Qty,Value / part,Footprint,Side,Note
+C1 C3,2,10u,C_0805_2012Metric,Top (XIAO side),
+C2 C5 C6 C7,4,1u,C_0603_1608Metric,Top (XIAO side),
+C8,1,1u X5R 6.3 V+,C_0402_1005Metric,Top (XIAO side),
+C4,1,100u,C_1206_3216Metric,Top (XIAO side),
+C9,1,1.5 nF C0G 0603,C_0603_1608Metric,Top (XIAO side),RLD feedback (RLDOUT to RLDINV). Omit on the 2nd board of a stack
+C10,1,2.2u X7R 0603 (10 V or higher),C_0603_1608Metric,Top (XIAO side),Filters R3 output to GND; reaches the guard only through JP6 R
+D1,1,LED 0603,LED_0603_1608Metric,Bottom (ADS side),Active-low: anode to DVDD; GPIO4 low turns it on
+J1,1,1x7 2.54 mm socket/header for XIAO (D0-D6),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
+J2,1,1x7 2.54 mm socket/header for XIAO (5V..D7),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
+J3,1,2x8 2.54 mm right-angle pin header,PinHeader_2x08_P2.54mm_Horizontal (1.5 mm pads),Bottom (ADS side),Inputs: inner row IN1P-IN8P (pins 1-15 odd); outer row IN1N-IN8N (pins 2-16 even)
+J4,1,1x2 2.54 mm vertical pin header,PinHeader_1x02_P2.54mm_Vertical (1.5 mm pads),Bottom (ADS side),Left edge above J3 column 1: 1 RLD- (RLDINV); 2 GRD (GUARD). Link between stacked boards
+J5,1,1x2 2.54 mm vertical pin header,PinHeader_1x02_P2.54mm_Vertical (1.5 mm pads),Bottom (ADS side),Right edge above J3 column 8: 1 WCT; 2 RLD (RLDOUT)
+JP1-JP6,0,solder jumpers (no part),SJ2 / SJ3 (JP6),Top (XIAO side),Ship open. JP6 picks the guard source: centre to R = RLDOUT filter (R3/C10); centre to W = WCT
+R1,1,10k,R_0603_1608Metric,Bottom (ADS side),CS pull-up
+R2,1,1M,R_0603_1608Metric,Top (XIAO side),RLD feedback (RLDOUT to RLDINV). Omit on the 2nd board of a stack
+R3,1,100k,R_0603_1608Metric,Top (XIAO side),RLDOUT to the JP6 R pad (with C10: ~0.7 Hz low-pass). Omit on the 2nd board of a stack
+R4,1,3.3k,R_0603_1608Metric,Top (XIAO side),LED resistor
+R5,1,10k,R_0603_1608Metric,Top (XIAO side),CLKSEL pull-up
+U1,1,ADS1298IPAG or ADS1298IPAGR (TQFP-64; LCSC C527440),TQFP-64_10x10mm_P0.5mm,Bottom (ADS side),8 differential channels. LCSC field is set on the footprint for the JLC plugin
