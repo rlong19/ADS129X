@@ -89,11 +89,12 @@
     (tstamp 01bfd2f8-dd71-45cb-b73f-d1f29a9db38e)
     (at -0.3 -2.95 90)
     (property "LCSC" "C25076")
+    (attr smd)
     (fp_text reference "R4" (at 0 0 90) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 5f8ac2b6-bccf-49b0-be3c-f18205b3a32b)
     )
-    (fp_text value "100R" (at 0 0 90) (layer "F.Fab") hide
+    (fp_text value "100" (at 0 0 90) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 8de5dbde-32a9-4d42-843d-ec9c26b8da46)
     )
@@ -106,6 +107,7 @@
   (footprint "J1" (layer "F.Cu")
     (tstamp 1542ac25-6c23-4dbf-a85e-ea976567ae70)
     (at 0 0)
+    (attr board_only exclude_from_pos_files exclude_from_bom)
     (fp_text reference "J1" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 0e0e8b1f-833d-4729-8094-1f1c576d0967)
@@ -128,6 +130,7 @@
     (tstamp 4313a25f-6e96-46e4-b58e-abd62c51de90)
     (at 2.4 1.637)
     (property "LCSC" "C11702")
+    (attr smd)
     (fp_text reference "R1" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp f99e0d62-2983-4080-b2a4-9ef33f911f2b)
@@ -145,11 +148,13 @@
   (footprint "R2" (layer "F.Cu")
     (tstamp 52e32a80-8700-4457-bcdc-10c91c8fd0a0)
     (at 0.21 -2)
+    (property "LCSC" "C850879")
+    (attr smd)
     (fp_text reference "R2" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 773a6858-ff1f-4fcf-8159-578259174c73)
     )
-    (fp_text value "1.0k 0.1% (0R = unity)" (at 0 0) (layer "F.Fab") hide
+    (fp_text value "1k 0.1%" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 3fb26952-3960-45a2-a6f2-3436f4bab982)
     )
@@ -163,6 +168,7 @@
     (tstamp 799fecf4-c96b-455b-88fb-14c2ac31fb3e)
     (at -2.6 -0.637)
     (property "LCSC" "C52923")
+    (attr smd)
     (fp_text reference "C1" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 90b1e137-9038-4604-8c6a-ff4a77ee390a)
@@ -180,6 +186,7 @@
   (footprint "E1" (layer "F.Cu")
     (tstamp f2391f6d-e700-417d-8d98-81bf8f196f2d)
     (at 0 0)
+    (attr board_only exclude_from_pos_files exclude_from_bom)
     (fp_text reference "E1" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 84d1be88-4810-4870-a1bb-717de47c2b6a)
@@ -196,6 +203,7 @@
     (tstamp f244941b-bc25-4815-9063-b74e6e23cdd3)
     (at 0 0.5 90)
     (property "LCSC" "C1850240")
+    (attr smd)
     (fp_text reference "U1" (at 0 0 90) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 6aa6f2ec-377f-40e9-8185-14268eec4272)
@@ -219,11 +227,13 @@
   (footprint "R3" (layer "F.Cu")
     (tstamp f33784b7-bfbd-4734-abb5-2eeffa6ad8bd)
     (at 2.4 -0.637)
+    (property "LCSC" "C3968698")
+    (attr smd)
     (fp_text reference "R3" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp e1e1cb20-5eee-4a8f-9c5e-ee2f84107d5f)
     )
-    (fp_text value "200R 0.1% (DNP = unity)" (at 0 0) (layer "F.Fab") hide
+    (fp_text value "200 0.1%" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 26bf15e9-483f-475b-bef8-1b822ca31bac)
     )
