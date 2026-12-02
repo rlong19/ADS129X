@@ -40,7 +40,7 @@ U1 V+ = + (5 V),  V− = G (GND),  C1 1 µF decoupling
 | 1 | G | Ground, from the board's GND |
 | 2 | + | 5 V, from the XIAO header's 5V pin |
 | 3 | O | Buffered output, to the J3 pins |
-| 4 | M | VM, mid-supply (gain-10 build only) |
+| 4 | M | VM, mid-supply (gain builds only; not used at unity) |
 
 Use thin flexible wire (30–32 AWG), and fix it with a drop of glue or heat-shrink for strain relief.
 
