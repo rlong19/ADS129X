@@ -15,6 +15,7 @@ Each folder holds one board line at its latest revision. Earlier revisions are i
 | [`xiao_ads1299_4ch_2L`](xiao_ads1299_4ch_2L) | XIAO shield, 4 ch differential, stackable | ADS1299-4 | 2 | R1 (from 2L R2.3) | 2×7 RA: IN1–IN4 P/N pairs | Current |
 | [`xiao_ads1298_2L`](xiao_ads1298_2L) | XIAO shield, 8 ch differential, stackable | ADS1298 | 2 | R1 (from 2L R2.3) | 2×8 RA: IN1–IN8 P/N; 1×2 RLD−/GRD + 1×2 WCT/RLD; JP6 guard source | Current |
 | [`active_electrode_AE388`](active_electrode_AE388) | AE376: 12 mm active EEG electrode preamp (gain 6 default), snap on the bottom | OPA376 | 2 | R1 | 4 wire pads: G / 5V / OUT / VM; gain 6 (default), unity or gain 10 | New |
+| [`active_electrode_AE376_10mm`](active_electrode_AE376_10mm) | AE376: 10 mm active EEG electrode preamp (gain 6 default), female snap socket on the bottom for standard disposable electrodes | OPA376 | 2 | R1 | 4 wire pads: M / OUT / 5V / G; gain 6 (default), unity or gain 10 | New |
 | [`xiao_ad7771_4L`](xiao_ad7771_4L) | XIAO shield, 8 ch | AD7771 | 4 | A2 (history: A1) | 2×7 (R2 pinout) | Current |
 | [`xiao_ad7771_2L`](xiao_ad7771_2L) | XIAO board, 8 ch | AD7771 | 2 | A1.2 (history: A1, A1.1) | 2×7 (R2 pinout) | Weak guard; rework only if needed |
 
