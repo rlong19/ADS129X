@@ -1,6 +1,6 @@
-# AE388 active electrode, R1
+# AE376 active electrode, R1 (folder and files keep the AE388 name)
 
-A 12 mm round active EEG electrode, about the size of a 4 mm ECG snap. An OPA376 low-noise CMOS op-amp sits on top (the board was first drawn for the OPA388, hence the name; both share the same footprint and pinout). A 7.5 mm gold pad on the bottom takes a soldered snap (a male stud for snap-on dry or gel electrodes, or a female socket for disposable ECG electrodes). The same board builds as a unity-gain buffer, or as a gain-of-6 (default) or gain-of-10 preamp.
+A 12 mm round active EEG electrode, about the size of a 4 mm ECG snap. An OPA376 low-noise CMOS op-amp sits on top (the board was first drawn for the OPA388, so its folder and files are named AE388; the silkscreen now reads AE376, and both op-amps share the same footprint and pinout). A 7.5 mm gold pad on the bottom takes a soldered snap (a male stud for snap-on dry or gel electrodes, or a female socket for disposable ECG electrodes). The same board builds as a unity-gain buffer, or as a gain-of-6 (default) or gain-of-10 preamp.
 
 ![top and bottom](plots/AE388_active_electrode_R1_top_bottom.png)
 
