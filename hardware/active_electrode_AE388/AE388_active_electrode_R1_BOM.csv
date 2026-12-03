@@ -1,8 +1,8 @@
 Refs,Qty,Value / part,Footprint,Side,LCSC,Note
-U1,1,OPA388IDBVR zero-drift op-amp,SOT-23-5,Top,C1850240,7 nV/rtHz; no 1/f noise; 30 pA bias
+U1,1,OPA376AIDBVR low-noise CMOS op-amp,SOT-23-5,Top,C42134,7.5 nV/rtHz; 2 fA/rtHz current noise; 760 uA. JLCPCB Rotation Offset 180 set on the footprint
 R1,1,1k 1%,0402,Top,C11702,Input protection (adds ~4 nV/rtHz)
-R2,1,1.0k 0.1% thin film (gain 6; 1.8k = gain 10) or 0R (unity),0402,Top,C478866,Feedback resistor (RESI PTFR0402B1K00P9). Pick a 0.1% part; match tolerance across all electrodes
-R3,1,200R 0.1% thin film (gain 6 or 10) or DNP (unity),0402,Top,C2692738,Gain resistor to VM (RESI PTFR0402B200RP9, same series as R2). Leave off for unity gain
+R2,1,1.0k 0.1% thin film (gain 6; 1.8k = gain 10) or 0R (unity),0402,Top,C852624,Feedback resistor (YAGEO RT0402BRD071KL, 0.1% 25 ppm). Pick a 0.1% part; match tolerance across all electrodes
+R3,1,200R 0.1% thin film (gain 6 or 10) or DNP (unity),0402,Top,C852625,Gain resistor to VM (YAGEO RT0402BRD07200RL, same series as R2). Leave off for unity gain
 R4,1,100R 1%,0402,Top,C25076,Output isolation for cable capacitance
 C1,1,1uF,0402,Top,C52923,Supply decoupling
 E1,1,4 mm ECG snap (male stud or female socket) soldered to the 7.5 mm pad,Bottom pad 7.5 mm,Bottom,,Hand-solder after assembly; ENIG finish
