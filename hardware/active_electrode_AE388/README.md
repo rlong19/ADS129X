@@ -48,7 +48,7 @@ Use thin flexible wire (30–32 AWG), and fix it with a drop of glue or heat-shr
 
 - **Board:** 2 layers, 12 mm round, 0.8–1.0 mm thick to keep it light. Use an **ENIG** finish, so the snap pad is gold.
 - **Assembly:** JLC places U1, R1–R4 and C1 on the top. Solder the snap to the bottom pad by hand afterwards.
-- **Placement file:** U1 (SC-70-5) carries a `JLCPCB Rotation Offset` of 180, a best guess based on JLC's SOT-23-5 model. Check pin 1 against the silkscreen dot in JLC's placement preview, and change the offset if it's wrong. Note the SC-70 pinout differs from the SOT-23: pin 1 is +IN, 3 is −IN, 4 is OUT.
+- **Placement file:** U1 (SC-70-5) has `JLCPCB Rotation Offset` set to 0: JLC's SC-70-5 model matches KiCad's orientation, unlike its SOT-23-5 model, which needed 180. Check pin 1 against the silkscreen dot in JLC's placement preview. Note the SC-70 pinout differs from the SOT-23: pin 1 is +IN, 3 is −IN, 4 is OUT.
 - **Silkscreen:** part labels (U1, R1–R4, C1) are on the top, plus a pin-1 dot next to U1.
 - **Design checks:** the design-rule report shows no errors and nothing unconnected; the only notes are about custom footprints.
 - **Power:** the OPA376 draws about 760 µA, so about 3.8 mW per electrode at 5 V.

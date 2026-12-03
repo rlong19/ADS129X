@@ -186,7 +186,7 @@
   (footprint "SC-70-5" (layer "F.Cu")
     (tstamp c1c1e6c2-5137-4e5b-b746-83c99609d172)
     (at 0 0.013 180)
-    (property "JLCPCB Rotation Offset" "180")
+    (property "JLCPCB Rotation Offset" "0")
     (property "LCSC" "C2057475")
     (attr smd)
     (fp_text reference "U1" (at 0 0 180) (layer "F.Fab") hide
