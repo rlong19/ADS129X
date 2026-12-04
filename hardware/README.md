@@ -14,13 +14,23 @@ Each folder holds one board line at its latest revision. Earlier revisions are i
 | [`xiao_ads1299_2L`](xiao_ads1299_2L) | XIAO shield, 8 ch, stackable | ADS1299 | 2 | R2.3 (history: R1, R2, R2.1, R2.2) | 2×7 right-angle 2.54 mm | Current |
 | [`xiao_ads1299_4ch_2L`](xiao_ads1299_4ch_2L) | XIAO shield, 4 ch differential, stackable | ADS1299-4 | 2 | R1 (from 2L R2.3) | 2×7 RA: IN1–IN4 P/N pairs | Current |
 | [`xiao_ads1298_2L`](xiao_ads1298_2L) | XIAO shield, 8 ch differential, stackable | ADS1298 | 2 | R1 (from 2L R2.3) | 2×8 RA: IN1–IN8 P/N; 1×2 RLD−/GRD + 1×2 WCT/RLD; JP6 guard source | Current |
-| [`active_electrode_AE388`](active_electrode_AE388) | 12 mm active EEG electrode, snap on the bottom | OPA388 | 2 | R1 | 4 wire pads: G / 5V / OUT / VM; unity or gain 10 | New |
+| [`active_electrode_AE388`](active_electrode_AE388) | AE376: 12 mm active EEG electrode preamp (gain 6 default), snap on the bottom | OPA376 | 2 | R1 | 4 wire pads: G / 5V / OUT / VM; gain 6 (default), unity or gain 10 | New |
+| [`active_electrode_AE376_10mm`](active_electrode_AE376_10mm) | AE376: 10 mm active EEG electrode preamp (gain 6 default), female snap socket on the bottom for standard disposable electrodes | OPA376 | 2 | R1 | 4 wire pads: M / OUT / 5V / G; gain 6 (default), unity or gain 10 | New |
 | [`xiao_ad7771_4L`](xiao_ad7771_4L) | XIAO shield, 8 ch | AD7771 | 4 | A2 (history: A1) | 2×7 (R2 pinout) | Current |
 | [`xiao_ad7771_2L`](xiao_ad7771_2L) | XIAO board, 8 ch | AD7771 | 2 | A1.2 (history: A1, A1.1) | 2×7 (R2 pinout) | Weak guard; rework only if needed |
 
 The 18-pin flex, aux-header and guard design shared by the main, add-on and LOLIN boards is described in [`FLEX18.md`](FLEX18.md).
 
-Every folder has the KiCad board (`.kicad_pcb`, `.kicad_pro`), its README, the BOM (and JLC BOM/CPL where made), `gerber/` and `plots/`.
+Every folder has the KiCad board (`.kicad_pcb`, `.kicad_pro`), its schematic (`.kicad_sch`), its README, the BOM (and JLC BOM/CPL where made), `gerber/` and `plots/`.
+
+## Schematics
+
+Each board's schematic has the same name as its project, so KiCad opens it with the board. A PDF of it is in `plots/<board>_schematic.pdf`.
+
+- **How they were made:** drawn from each board's netlist. Every connection was checked against the PCB: the schematic's netlist matches the board's, net for net.
+- **Layout:** each chip pin has its parts wired straight to it, such as decoupling and reference caps, pull-ups, jumpers, filters and the bias network. Connector pins join the chip by net label. Supply decoupling and a few stand-alone parts have their own small blocks.
+- **Symbols:** they are built into each file, so no extra libraries are needed. Footprint names, values and fields (LCSC, JLCPCB Rotation Offset) match the PCB.
+- **Linking to the board:** in **Tools → Update PCB from Schematic**, tick **Re-link footprints to schematic symbols based on their reference designators** the first time.
 
 **Not yet in this repository:** main board R1–R4 and add-on R5 of the 4-layer line, the touch-proof jack board (paused; must carry the input protection resistors), and any board still only on your drive. Add them with one commit per revision, oldest first.
 
