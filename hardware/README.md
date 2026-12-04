@@ -21,7 +21,16 @@ Each folder holds one board line at its latest revision. Earlier revisions are i
 
 The 18-pin flex, aux-header and guard design shared by the main, add-on and LOLIN boards is described in [`FLEX18.md`](FLEX18.md).
 
-Every folder has the KiCad board (`.kicad_pcb`, `.kicad_pro`), its README, the BOM (and JLC BOM/CPL where made), `gerber/` and `plots/`.
+Every folder has the KiCad board (`.kicad_pcb`, `.kicad_pro`), its schematic (`.kicad_sch`), its README, the BOM (and JLC BOM/CPL where made), `gerber/` and `plots/`.
+
+## Schematics
+
+Each board's schematic has the same name as its project, so KiCad opens it with the board. A PDF of it is in `plots/<board>_schematic.pdf`.
+
+- **How they were made:** drawn from each board's netlist. Every connection was checked against the PCB: the schematic's netlist matches the board's, net for net.
+- **Layout:** each chip pin has its parts wired straight to it, such as decoupling and reference caps, pull-ups, jumpers, filters and the bias network. Connector pins join the chip by net label. Supply decoupling and a few stand-alone parts have their own small blocks.
+- **Symbols:** they are built into each file, so no extra libraries are needed. Footprint names, values and fields (LCSC, JLCPCB Rotation Offset) match the PCB.
+- **Linking to the board:** in **Tools → Update PCB from Schematic**, tick **Re-link footprints to schematic symbols based on their reference designators** the first time.
 
 **Not yet in this repository:** main board R1–R4 and add-on R5 of the 4-layer line, the touch-proof jack board (paused; must carry the input protection resistors), and any board still only on your drive. Add them with one commit per revision, oldest first.
 

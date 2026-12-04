@@ -115,3 +115,7 @@ Rules used: 0.15 mm clearance, 0.20 mm tracks (0.15 mm in the 0.5 mm fanout), 0.
 - `build_board.py` regenerates the PCB with KiCad 8’s `pcbnew` module
 - `gerber/` — F.Cu, B.Cu, F/B silk, F/B mask, Edge.Cuts, Excellon drill in millimetres
 - `plots/ads1299_esp32_devkitc.png` — front copper, back copper, front silk, and the board edge
+
+## Schematic
+
+`ads1299_esp32_devkitc.kicad_sch` is drawn from the board's netlist and wired, and replaces the earlier unwired parts sheet. On the PCB the ADS1299 footprint's reference is `U1 ADS1299`; the schematic calls it `U1`. Rename the footprint to `U1` before running Update PCB from Schematic.
