@@ -1,4 +1,27 @@
-# XIAO-ADS1299-4 4-channel shield, 2-layer, R1 (differential inputs)
+# XIAO-ADS1299-4 4-channel shield, 2-layer, R1.1 (differential inputs)
+
+## R1.1: every resistor and capacitor is 0603
+
+R1.1 changes only the passives, for hand assembly. Every resistor, capacitor and the LED is now 0603, so one tweezer technique and one pad size cover the whole board.
+
+| Part | R1 | R1.1 | Why |
+|---|---|---|---|
+| C1 (AVDD bulk) | 10 µF 0805 | **22 µF 10 V X5R 0603** | 0603 X5R loses about half its capacitance at 5 V, so 22 µF keeps about what the 0805 10 µF gave |
+| C3 (VREFP) | 10 µF 0805 | **22 µF 10 V X5R 0603** | The datasheet asks for at least 10 µF; 22 µF keeps about 10 µF at the 4.5 V reference |
+| C4 + **C11** (VCAP1) | 100 µF 1206 | **two 47 µF 6.3 V X5R 0603 in parallel** | 100 µF does not come in 0603. Two 47 µF make 94 µF, and VCAP1 sits near 1.1 V, so DC-bias loss is small |
+| C8 (DVDD) | 1 µF 0402 | **1 µF 0603** | Same part as C2, C5, C6 and C7 |
+
+**Layout changes:**
+- **C1 and C3** sit in the same places, on the same traces.
+- **C4 and C11** sit side by side where C4 was, joined by short VCAP1 and ground traces, with a new ground via below them. The old ground via moved out of the pads.
+- **C8** turned 90° in the same spot. Its ground goes through a new via just to its right, and the old via and stub are gone.
+- **Silkscreen:** C11 is labelled and the title reads R1.1.
+
+**Checks:** design rules match R1: no clearance errors and nothing unconnected, apart from the same library-footprint and silkscreen notes. The schematic was redrawn from the new board and its netlist matches the PCB net for net.
+
+**JLC files:** the old JLC BOM/CPL CSVs are removed, since they no longer match. Generate fresh ones with the KiCad JLC plugin.
+
+Everything below describes R1 and still applies to R1.1.
 
 **R1** is the [ADS1299 2-layer R2.3](../xiao_ads1299_2L) board rebuilt for the **ADS1299-4** (4 channels, same TQFP-64 package). Every channel now has its own positive and negative input on the output header. The negative inputs are no longer tied to SRB1 on the board.
 
@@ -7,7 +30,7 @@ Apart from the input routing and JP6, everything is the same as R2.3:
 - Solder jumpers, guard and ground fill.
 - The stacking scheme, and the shape and position of J3.
 
-The CPL file is unchanged from R2.3, apart from its name.
+
 
 ## What changed from ADS1299 2L R2.3
 
