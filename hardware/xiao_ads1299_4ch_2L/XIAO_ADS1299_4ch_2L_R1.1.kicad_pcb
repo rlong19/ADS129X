@@ -121,7 +121,7 @@
         (effects (font (size 0.6 0.6) (thickness 0.12)))
       (tstamp 789742af-6b92-4490-9121-6b543aea8598)
     )
-    (fp_text value "CLK to D4" (at 0 1.2) (layer "F.Fab") hide
+    (fp_text value "CLK to D1" (at 0 1.2) (layer "F.Fab") hide
         (effects (font (size 0.6 0.6) (thickness 0.1)))
       (tstamp 95e9e13d-e6d3-4c84-8733-36927312c529)
     )
@@ -541,7 +541,7 @@
         (effects (font (size 0.6 0.6) (thickness 0.12)))
       (tstamp bb694e84-01ec-4719-8262-143314bc3aee)
     )
-    (fp_text value "DRDY to D10" (at 0 1.2 180) (layer "F.Fab") hide
+    (fp_text value "DRDY to D0" (at 0 1.2 180) (layer "F.Fab") hide
         (effects (font (size 0.6 0.6) (thickness 0.1)))
       (tstamp 5e61eb84-0d26-4904-b754-bd950b5758d0)
     )
