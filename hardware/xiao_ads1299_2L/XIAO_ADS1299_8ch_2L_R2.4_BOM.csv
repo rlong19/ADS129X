@@ -1,7 +1,7 @@
 Refs,Qty,Value / part,Footprint,Side,Note
 C1 C3,2,22u 10V X5R,C_0603_1608Metric,Top (XIAO side),"e.g. Samsung CL10A226MP8NUNE (LCSC C86295). AVDD bulk and VREFP (datasheet minimum 10 uF; 22 uF keeps about that much at 4.5 V bias)"
 C2 C5 C6 C7 C8,5,1u X5R 10 V+,C_0603_1608Metric,Top (XIAO side),C8 is the DVDD decoupling cap (0402 on R2.2-R2.3)
-C4 C11,2,47u 6.3V X5R,C_0603_1608Metric,Top (XIAO side),"VCAP1, in parallel: 94 uF for the datasheet's 100 uF. e.g. Murata GRM188R60J476ME15D. VCAP1 sits near 1.1 V, so DC-bias loss is small"
+C4,1,100u tantalum 6.3 V+ (1206 / 3216 case A),C_1206_3216Metric,Top (XIAO side),"VCAP1. Polarised: the banded (+) end goes on the pad marked + (VCAP1, the pad nearer the chip). A 100 uF ceramic 1206 also fits"
 C9,1,1.5 nF C0G 0603,C_0603_1608Metric,Top (XIAO side),Omit on the 2nd board of a stack
 C10,1,2.2u X7R 0603 (10 V or higher),C_0603_1608Metric,Top (XIAO side),GUARD to GND; filters the bias correction signal off the guard. Optional on the 2nd board of a stack (harmless either way)
 D1,1,LED 0603,LED_0603_1608Metric,Bottom (ADS side),Active-low: anode to DVDD; GPIO4 low turns it on (since R2.3)
