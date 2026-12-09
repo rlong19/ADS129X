@@ -2,9 +2,9 @@
 
 A 6-channel version of the [ADS1299-4 2-layer R1.1](../xiao_ads1299_4ch_2L) board, built for the **ADS1299-6**. The ADS1299-6 uses the same TQFP-64 package and pinout. Every channel has its own positive and negative input on a **2×9 right-angle header**, J3.
 
-Board size: **22.3 × 26.3 mm**. The R1.1 board is 20.1 × 25.8 mm.
+Board size: **22.3 × 25.7 mm**. The R1.1 board is 20.1 × 25.8 mm.
 - **Width:** a 2×9 header's outer pins sit 20.32 mm apart, so the board grows 2.2 mm wider. The outer four pads are narrowed to 1.38 mm across to keep that to a minimum.
-- **Length:** the header moved 0.5 mm down to make room for the input fan-out, so the board is 0.5 mm longer.
+- **Length:** the header moved 0.5 mm down to make room for the input fan-out. The outer-row labels and the title moved up between the two pad rows, and the edge now sits just below the header, leaving a thin continuous guard strip under the outer pads. That makes the board 0.1 mm shorter than R1.1.
 
 ![top and bottom](plots/XIAO_ADS1299_6ch_2L_R1_top_bottom.png)
 
@@ -36,7 +36,7 @@ Board size: **22.3 × 26.3 mm**. The R1.1 board is 20.1 × 25.8 mm.
 
 ## Output header J3 (2×9, 2.54 mm, right angle)
 
-Odd pins are on the inner row, even pins on the outer row. The bottom silkscreen labels every pin.
+Odd pins are on the inner row, even pins on the outer row. The bottom silkscreen labels every pin: inner-row labels sit above the header, outer-row labels between the two rows.
 
 | Column | Inner row | Outer row | Silkscreen |
 |---|---|---|---|
