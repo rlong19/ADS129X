@@ -11,8 +11,10 @@ Each folder holds one board line at its latest revision. Earlier revisions are i
 | [`xiao_ads1298_addon`](xiao_ads1298_addon) | XIAO add-on | ADS1298 | 4 | R6.2 (history: R6) | 18-pin flex | Current |
 | [`lolin_ads1299`](lolin_ads1299) | LOLIN board, 8 ch | ADS1299 | 4 | R7.1 (history: R7) | 18-pin flex + 2×3 aux | Current |
 | [`lolin_ads1298`](lolin_ads1298) | LOLIN board, 8 ch | ADS1298 | 4 | R7.1 (history: R7) | 18-pin flex + 2×3 aux | Current |
-| [`xiao_ads1299_2L`](xiao_ads1299_2L) | XIAO shield, 8 ch, stackable | ADS1299 | 2 | R2.3 (history: R1, R2, R2.1, R2.2) | 2×7 right-angle 2.54 mm | Current |
-| [`xiao_ads1299_4ch_2L`](xiao_ads1299_4ch_2L) | XIAO shield, 4 ch differential, stackable | ADS1299-4 | 2 | R1.1 (from 2L R2.3; all passives 0603) | 2×7 RA: IN1–IN4 P/N pairs | Current |
+| [`xiao_ads1299_2L`](xiao_ads1299_2L) | XIAO shield, 8 ch, stackable | ADS1299 | 2 | R2.4, 0603 passives + VCAP1 tantalum (history: R1, R2, R2.1, R2.2, R2.3) | 2×7 right-angle 2.54 mm | Current |
+| [`xiao_ads1299_4ch_2L`](xiao_ads1299_4ch_2L) | XIAO shield, 4 ch differential, stackable | ADS1299-4 | 2 | R1.1 (from 2L R2.3; 0603 passives + VCAP1 tantalum) | 2×7 RA: IN1–IN4 P/N pairs | Current |
+| [`xiao_ads1299_6ch_2L`](xiao_ads1299_6ch_2L) | XIAO shield, 6 ch differential, stackable, 22.3 × 25.7 mm | ADS1299-6 | 2 | R1 (from 4ch 2L R1.1) | 2×9 RA: SRB1/SRB2, IN1–IN6 P/N, BIASOUT/GRD, BIASINV/GRD | New |
+| [`xiao_ads1299_diff_flex_2L`](xiao_ads1299_diff_flex_2L) | XIAO shield, 8 ch differential, 18-pin flex input | ADS1299 | 2 | R1 (from 2L R2.4) | 18-pin 0.5 mm FPC (FLEX18 pinout) + 1×2 edge pins: GUARD/BIASOUT, GUARD/BIASINV | New |
 | [`xiao_ads1298_2L`](xiao_ads1298_2L) | XIAO shield, 8 ch differential, stackable | ADS1298 | 2 | R1 (from 2L R2.3) | 2×8 RA: IN1–IN8 P/N; 1×2 RLD−/GRD + 1×2 WCT/RLD; JP6 guard source | Current |
 | [`active_electrode_AE388`](active_electrode_AE388) | AE376: 12 mm active EEG electrode preamp (gain 6 default), snap on the bottom | OPA376 | 2 | R1 | 4 wire pads: G / 5V / OUT / VM; gain 6 (default), unity or gain 10 | New |
 | [`active_electrode_AE376_10mm`](active_electrode_AE376_10mm) | AE376: 10 mm active EEG electrode preamp (gain 6 default), female snap socket on the bottom for standard disposable electrodes | OPA376 | 2 | R1 | 4 wire pads: M / OUT / 5V / G; gain 6 (default), unity or gain 10 | New |
@@ -51,7 +53,7 @@ Each board's schematic has the same name as its project, so KiCad opens it with 
 | D10 | P2.02 | MOSI | MOSI | MOSI | MCLK | DRDY |
 
 - **Main R5.2 / add-on R6.2:** standard XIAO SPI on D8–D10, so they work on the XIAO ESP32-S3, nRF52840 and nRF54L15. On the nRF54L15 these are SPIM00's fixed high-speed pins (P2.01/P2.04/P2.02), which ESP32 boards can map anywhere but the nRF54L15 can't. DRDY is on P1, which supports interrupts. The ADS clock passes between boards on D1 (P1.05), which has no default peripheral, so D6/D7 stay free for the XIAO UART. With an add-on fitted, D7 is CS2, so disable `uart21` then.
-- **2-layer ADS1299-4 R1:** identical to 2L R2.3.
+- **2-layer ADS1299-4 R1.1, ADS1299-6 R1, ADS1299 R2.4 and the differential flex R1:** identical to 2L R2.3.
 - **2-layer R2.3:** same pin map as main R5.2 / add-on R6.2: SPI on D8–D10 (SPIM00 on the nRF54L15), DRDY D0, clock D1, CS D3/D7. R2–R2.2 used D0/D2/D9 for SPI, which splits across nRF54L15 ports.
 - **AD7771 4-layer:** on Nordic XIAOs, fit Y1, bridge JP3 and leave D10 as an input. The 8 MHz MCLK pin is on an nRF52840 low-frequency-only pin.
 - **ESP32-C3:** D0, D8 and D9 are boot-strapping pins.
@@ -63,6 +65,10 @@ nRF54L15 pin names are from [Seeed's XIAO nRF54L15 wiki](https://wiki.seeedstudi
 R2–R2.3 and all AD7771 boards: pins 1–8 IN1–IN8, 9 SRB, 10 NC, 11 BIASOUT, 12 GUARD, 13 BIASINV, 14 GUARD. It carries no power or I2C; the sensor board takes those from the XIAO stack headers.
 
 ADS1299-4 2L R1: pins 1–8 are IN1P, IN1N, IN2P, IN2N, IN3P, IN3N, IN4P, IN4N (P on the inner row, N on the outer row of each column); pins 9–14 are SRB1, SRB2, BIASOUT, GUARD, BIASINV, GUARD as on R2.3.
+
+ADS1299-6 2L R1 (2×9): pins 1/2 SRB1/SRB2, 3–14 IN1P/IN1N … IN6P/IN6N, 15/16 BIASOUT/GUARD, 17/18 BIASINV/GUARD. The SRB pins move to the first column, so it is not pin-compatible with the 2×7 boards.
+
+8-channel differential flex R1: inputs on the 18-pin FLEX18 connector; GUARD/BIASOUT and GUARD/BIASINV on 1×2 edge headers.
 
 ## Firmware channel remaps
 

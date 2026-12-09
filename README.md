@@ -1,5 +1,47 @@
 # ADS129X
 
+Small, low-cost, open boards and firmware for research-grade EEG and other biopotential recording, built around TI's **ADS1299** family (ADS1299-4, ADS1299-6 and the 8-channel ADS1299), the **ADS1298** for ECG/EMG, and an **AD7771** line for comparison.
+
+## What the project is aiming for
+
+- **Clean gamma-band EEG without a mains notch.** A 50/60 Hz notch also cuts into the gamma band (30–100 Hz and up). These boards try to keep mains pickup out at the source instead, so no notch is needed:
+  - **Active guarding:** every input trace runs inside a guard pour on both sides of the board. The guard is driven from the bias amplifier through a 100 kΩ / 2.2 µF filter.
+  - **Guarded inputs:** the guard continues on the input connectors and cable shields.
+  - **Active electrodes:** OPA376 preamps at gain 6 sit right on the electrode ([`AE388`](hardware/active_electrode_AE388), [`AE376 10 mm`](hardware/active_electrode_AE376_10mm)).
+- **A modular stack.** Each board plugs onto a microcontroller module and runs from its USB 5 V. Two boards stack for twice the channels, with a separate chip select for each and a shared clock.
+- **A standard data stream.** The firmware sends OpenBCI Cyton packets, so the OpenBCI GUI and BrainFlow work unchanged.
+- **Easy hand assembly.** Passives are 0603 wherever possible, every solder jumper ships open, and parts and pins are labelled on the silkscreen.
+
+## Microcontrollers and firmware status
+
+| Boards | Microcontroller | Firmware |
+| --- | --- | --- |
+| Teensy carrier (pictured below) | Teensy 3.6 / 4.0 / 4.1 | **In this repository:** `Serial_OBCI`, `Serial_EMG`, `Serial_Plotter`, `Test_Signal` |
+| Breadboard / jumper wiring | Original ESP32 (Feather V2, ESP32 Dev Module), ESP32-S3 Dev Module | **In this repository:** `ESP32_SPP` (Classic Bluetooth) and `ESP32_OpenBCI` (WiFi, Bluetooth, BLE) |
+| [`esp32_devkitc`](hardware/esp32_devkitc) carrier | ESP32-DevKitC-32 (original ESP32) | `ESP32_OpenBCI` as built for ESP32 Dev Module (the carrier uses those pins); the board itself is not ready to fabricate |
+| [`lolin_ads1299`](hardware/lolin_ads1299), [`lolin_ads1298`](hardware/lolin_ads1298) | LOLIN S3 Mini (ESP32-S3) | `ESP32_OpenBCI` builds for the ESP32-S3; set its `ADS_PIN_*` defines to the board's pins |
+| XIAO boards: 4-layer main/add-on, 2-layer shields (4, 6 and 8 channels, 8-channel differential flex) | Seeed XIAO ESP32-S3, nRF54L15, nRF52840; the pin map also suits XIAO ESP32-C3/C6 and MG24 | **Planned**, see below |
+| [`xiao_ad7771_4L`](hardware/xiao_ad7771_4L), [`xiao_ad7771_2L`](hardware/xiao_ad7771_2L) | Same XIAO modules | **Planned**; channel remaps are in the [hardware index](hardware/README.md) |
+
+**The XIAO firmware (planned, not yet in this repository)** aims to be one build for every XIAO ADS board:
+
+- **Board detection:** it reads the ID register (0x3C / 0x3D / 0x3E for the ADS1299-4 / -6 / -8) and sizes each frame to match: 15, 21 or 27 bytes.
+- **Fixed pin map:** every current XIAO board uses the same pins. The firmware drives the first board on CS D3 and a stacked second board on CS D7.
+
+  | Signal | XIAO pin |
+  | --- | --- |
+  | SPI (SCK / MISO / MOSI) | D8 / D9 / D10 |
+  | DRDY | D0 |
+  | Shared ADS clock | D1 |
+
+- **Streaming:** OpenBCI packets over USB serial, BLE (nRF54L15, nRF52840, ESP32-S3) and WiFi (ESP32-S3).
+- **nRF54L15 and nRF52840 (Zephyr):**
+  - **SPI:** use `&spi00` (SPIM00, Zephyr's `xiao_spi`), whose fixed high-speed pins are D8–D10.
+  - **DRDY:** take it as a P1 interrupt.
+  - **Second board:** disable `uart21` when a second board uses D7 as its chip select.
+
+## Firmware in this repository (Teensy and ESP32)
+
 Driver and sketches for the Texas Instruments **ADS1299-4 / ADS1299-6 / ADS1299** on a **Teensy 3.6, 4.0, or 4.1**, plus a Classic-Bluetooth sketch for the **original ESP32** (ESP32-WROOM-32E or ESP32-PICO, for example the Adafruit ESP32 Feather V2).
 
 The photographed carrier is a Teensy 4.0 stacked on an **ADS1299-6**. The firmware reads the ID register and uses that channel count. If the ID does not look like an ADS1299, it assumes **6 channels**. Host output is still an **8-channel OpenBCI packet**; channels the chip does not have are zero.
