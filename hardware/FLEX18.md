@@ -1,6 +1,6 @@
 # 18-pin flex boards: shared input-cable, aux-header and guard notes
 
-These six boards share one input-cable pinout and one aux-header pinout, so a single sensor-shield design serves both the XIAO and the LOLIN stacks.
+These boards share one input-cable pinout and one aux-header pinout, so a single sensor-shield design serves both the XIAO and the LOLIN stacks.
 
 | Board | Size | Layers | KiCad check |
 |---|---|---|---|
@@ -10,6 +10,7 @@ These six boards share one input-cable pinout and one aux-header pinout, so a si
 | XIAO ADS1298 add-on R6 | 20.25 × 26.55 mm | 4 | same |
 | LOLIN ADS1299 R7 | 25.4 × 24.9 mm | 4 | same |
 | LOLIN ADS1298 R7 | 25.4 × 24.9 mm | 4 | same |
+| XIAO ADS1299 8ch differential, 2-layer R1 ([xiao_ads1299_diff_flex_2L](xiao_ads1299_diff_flex_2L)) | 20.0 × 25.05 mm | 2 | 0 unconnected, 0 clearance errors; guard and bias on 1×2 edge pins instead of the aux header |
 
 - **Courtyard notices:** the aux header outline touches the connector outline on the XIAO boards. On the ADS1298 boards there's also C6 vs J2 (LOLIN) and R5 vs J2 (XIAO add-on). The parts clear each other physically.
 - **Leftover router stubs:** a few short stubs remain outside the guard area (CLK on the XIAO add-ons, DVDD on the LOLIN ADS1299). They're harmless.

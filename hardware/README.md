@@ -12,8 +12,7 @@ Each folder holds one board line at its latest revision. Earlier revisions are i
 | [`lolin_ads1299`](lolin_ads1299) | LOLIN board, 8 ch | ADS1299 | 4 | R7.1 (history: R7) | 18-pin flex + 2×3 aux | Current |
 | [`lolin_ads1298`](lolin_ads1298) | LOLIN board, 8 ch | ADS1298 | 4 | R7.1 (history: R7) | 18-pin flex + 2×3 aux | Current |
 | [`xiao_ads1299_2L`](xiao_ads1299_2L) | XIAO shield, 8 ch, stackable | ADS1299 | 2 | R2.3 (history: R1, R2, R2.1, R2.2) | 2×7 right-angle 2.54 mm | Current |
-| [`xiao_ads1299_4ch_2L`](xiao_ads1299_4ch_2L) | XIAO shield, 4 ch differential, stackable | ADS1299-4 | 2 | R1 (from 2L R2.3) | 2×7 RA: IN1–IN4 P/N pairs | Current |
-| [`xiao_ads1299_6ch_2L`](xiao_ads1299_6ch_2L) | XIAO shield, 6 ch differential, stackable | ADS1299-6 | 2 | R1 (from 4ch 2L R1.1) | 2×9 RA: SRB1/SRB2, IN1–IN6 P/N, BIASOUT/GRD, BIASINV/GRD | New |
+| [`xiao_ads1299_4ch_2L`](xiao_ads1299_4ch_2L) | XIAO shield, 4 ch differential, stackable | ADS1299-4 | 2 | R1.1 (from 2L R2.3; all passives 0603) | 2×7 RA: IN1–IN4 P/N pairs | Current |
 | [`xiao_ads1298_2L`](xiao_ads1298_2L) | XIAO shield, 8 ch differential, stackable | ADS1298 | 2 | R1 (from 2L R2.3) | 2×8 RA: IN1–IN8 P/N; 1×2 RLD−/GRD + 1×2 WCT/RLD; JP6 guard source | Current |
 | [`active_electrode_AE388`](active_electrode_AE388) | AE376: 12 mm active EEG electrode preamp (gain 6 default), snap on the bottom | OPA376 | 2 | R1 | 4 wire pads: G / 5V / OUT / VM; gain 6 (default), unity or gain 10 | New |
 | [`active_electrode_AE376_10mm`](active_electrode_AE376_10mm) | AE376: 10 mm active EEG electrode preamp (gain 6 default), female snap socket on the bottom for standard disposable electrodes | OPA376 | 2 | R1 | 4 wire pads: M / OUT / 5V / G; gain 6 (default), unity or gain 10 | New |
