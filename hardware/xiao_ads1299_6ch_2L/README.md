@@ -24,7 +24,7 @@ Board size: **22.3 × 26.3 mm**. The R1.1 board is 20.1 × 25.8 mm.
   - The N lines pass between the inner-row pads at a 1.27 mm offset.
 - **Guard:**
   - **Top:** one continuous 155 mm² pour covers the whole input field.
-  - **Bottom:** guard fills the header area, with two new stitching vias between the BIASOUT and BIASINV columns.
+  - **Bottom:** guard fills the header area and every gap between the input lines wide enough to hold a via. Eight vias tie the pockets between the fan-out lines to the top guard, and two more sit between the BIASOUT and BIASINV columns. The few slivers too narrow for a standard 0.6 mm via are left bare rather than floating.
 - **Passives:** every resistor and capacitor is 0603, as on R1.1. VCAP1 is still C4 + C11, two 47 µF in parallel.
 
 **Checks:**
