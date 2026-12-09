@@ -1,0 +1,9 @@
+Reference,Qty,Value,Footprint,Side,Notes
+P1-P18,18,"SMD pogo pin, 4 mm flange, about 11 mm long (FreeEEG16 used P70-2100045)",4 mm round SMD pad,Bottom (scalp side),"P1-P16 = CH1-CH16, P17 = REF, P18 = RLD (the two centre pins; see the README map). Hand-solder after the top side"
+J1 J2,2,Hirose FH12-18S-0.5SH(55),Hirose_FH12-18S-0.5SH_1x18-1MP_P0.50mm_Horizontal,Top (stack side),"J1 = CH1-8 to the lower ADS board, J2 = CH9-16 to the upper ADS board. Bottom-contact ZIF. Pin m here meets ADS pin 19-m through the cable U-turn (pin 1 = SRB1, pins 3-17 = IN1P-IN8P)"
+R1 R2,2,10k 0603 1%,R_0603_1608Metric,Top,"R1 in the REF line (SRB1 side), R2 in the RLD line. Current limit for the two driven or shared electrodes"
+JP1,0,solder jumper (no part),SJ3,Top,"REF source, ships open: bridge 1-2 (P) for the centre REF pogo or 2-3 (W) for an external REF wire on W2"
+W1,0,wire pad (no part),1.5 mm pad / 0.8 mm hole,Through,"RLD wire from the bias-driving ADS board's J4 pin 2 (BIASOUT)"
+W2,0,wire pad (no part),1.5 mm pad / 0.8 mm hole,Through,"Optional external REF wire (earlobe or mastoid); use with JP1 2-3"
+TP1,0,guard pad (no part),7.0 x 0.7 mm SMD pad,Top,"Solder the copper tape of both flex cables here (GUARD)"
+Cables,2,"18-pin 0.5 mm flex, same-side (type A) contacts, about 30-60 mm","-",-,"Wrap each in copper tape on both faces; tape to GUARD at both ends"
