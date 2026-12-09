@@ -1,0 +1,17 @@
+Refs,Qty,Value / part,Footprint,Side,Note
+C1 C3,2,22u 10V X5R,C_0603_1608Metric,Top (XIAO side),"e.g. Samsung CL10A226MP8NUNE (LCSC C86295). AVDD bulk and VREFP (datasheet minimum 10 uF; 22 uF keeps about that much at 4.5 V bias)"
+C2 C5 C6 C7 C8,5,1u X5R 10 V+,C_0603_1608Metric,Top (XIAO side),C8 is the DVDD decoupling cap (was 0402)
+C4 C11,2,47u 6.3V X5R,C_0603_1608Metric,Top (XIAO side),"VCAP1, in parallel: 94 uF for the datasheet's 100 uF. e.g. Murata GRM188R60J476ME15D. VCAP1 sits near 1.1 V, so DC-bias loss is small"
+C9,1,1.5 nF C0G 0603,C_0603_1608Metric,Top (XIAO side),Omit on the 2nd board of a stack
+C10,1,2.2u X7R 0603 (10 V or higher),C_0603_1608Metric,Top (XIAO side),GUARD to GND; filters the bias correction signal off the guard. Optional on the 2nd board of a stack (harmless either way)
+D1,1,LED 0603,LED_0603_1608Metric,Bottom (ADS side),Active-low: anode to DVDD; GPIO4 low turns it on (since R2.3)
+J1,1,1x7 2.54 mm socket/header for XIAO (D0-D6),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
+J2,1,1x7 2.54 mm socket/header for XIAO (5V..D7),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
+J3,1,2x9 2.54 mm right-angle pin header,PinHeader_2x09_P2.54mm_Horizontal,Bottom (ADS side),"Pins 1/2 SRB1/SRB2, 3-14 IN1-IN6 P/N, 15/16 BIASOUT/GUARD, 17/18 BIASINV/GUARD. Outer pads narrowed to 1.38 mm across"
+JP1-JP5,0,solder jumpers (no part),SJ2,Top (XIAO side),Ship open
+R1,1,10k,R_0603_1608Metric,Bottom (ADS side),CS pull-up (bottom side since R2.3)
+R2,1,1M,R_0603_1608Metric,Top (XIAO side),Omit on the 2nd board of a stack
+R3,1,100k,R_0603_1608Metric,Top (XIAO side),Guard feed from BIASOUT (with C10: ~0.7 Hz low-pass). Omit on the 2nd board of a stack
+R4,1,3.3k,R_0603_1608Metric,Top (XIAO side),LED resistor (top side since R2.3)
+R5,1,10k,R_0603_1608Metric,Top (XIAO side),CLKSEL pull-up
+U1,1,ADS1299-6PAG or ADS1299-6PAGR (TQFP-64; LCSC C717703 / C2651578; Digi-Key 296-50891-2-ND),TQFP-64_10x10mm_P0.5mm,Bottom (ADS side),6-channel part. The unused channel 7-8 pins (1-4) are tied to GND (AVSS) on the board
