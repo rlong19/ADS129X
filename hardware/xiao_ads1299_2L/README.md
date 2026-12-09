@@ -1,4 +1,39 @@
-# XIAO-ADS1299 8-channel shield, 2-layer, R2.3 (stackable to two boards)
+# XIAO-ADS1299 8-channel shield, 2-layer, R2.4 (stackable to two boards)
+
+## R2.4: all passives in 0603, wider guard fill
+
+R2.4 keeps R2.3's circuit, pin map, inputs and stacking, and adds the improvements made on the 4-channel board (`xiao_ads1299_4ch_2L` R1.1).
+
+**Every resistor and capacitor is 0603,** for hand assembly:
+
+| Part | R2.3 | R2.4 | Why |
+|---|---|---|---|
+| C1 (AVDD bulk) | 10 µF 0805 | **22 µF 10 V X5R 0603** | 0603 X5R loses about half its capacitance at 5 V, so 22 µF keeps about what the 0805 10 µF gave |
+| C3 (VREFP) | 10 µF 0805 | **22 µF 10 V X5R 0603** | The datasheet asks for at least 10 µF; 22 µF keeps about 10 µF at the 4.5 V reference |
+| C4 + **C11** (VCAP1) | 100 µF 1206 | **two 47 µF 6.3 V X5R 0603 in parallel** | 100 µF does not come in 0603. Two 47 µF make 94 µF, and VCAP1 sits near 1.1 V, so DC-bias loss is small |
+| C8 (DVDD) | 1 µF 0402 | **1 µF 0603** | Same part as C2, C5, C6 and C7. Turned 90° with its own ground via beside it |
+
+**Guard:**
+- **Fill:** both guard pours use the fab's minimum 0.15 mm clearance and width (R2.3 used 0.2 mm), so the guard reaches into narrower gaps. Coverage grows from 131 to 140 mm² on top and from 86 to 96 mm² on the bottom.
+- **Vias:** two new guard vias keep bottom guard strips between the input traces connected instead of being dropped as floating copper. The five remaining strips, about 1 mm² each, are too narrow for a via.
+
+**Layout:**
+- **C1 and C3** sit where they were, on the same traces.
+- **C4 and C11** sit side by side where C4 was, joined by short VCAP1 and ground traces, with a new ground via below them. The old ground via moved out of the pads.
+- **C8** turned 90° in the same spot, with a new ground via to its right.
+- **Silkscreen:** C11 is labelled and the title reads R2.4.
+
+**Checks:**
+- **Design rules:** the same as R2.3, with no clearance errors and nothing unconnected. The only notes are library-footprint and silkscreen notes, plus one for the new C11.
+- **Vias:** `tools/check_via_in_pad.py` finds no via in any part pad.
+- **Schematic:** redrawn from the new board; its netlist matches the PCB net for net.
+
+**JLC files:** the old JLC BOM/CPL CSVs are removed; generate fresh ones with the KiCad JLC plugin.
+
+**Building an R2.3 instead?** Use the R2.3 parts: 10 µF 0805 on C1/C3, 100 µF 1206 on C4 (a tantalum's banded + end goes to the VCAP1 pad), 1 µF 0402 on C8, and no C11. Its files are in the Git history.
+
+The sections below describe R2.3 and still apply to R2.4.
+
 
 **R2.3** re-lays the top half so SPI uses the XIAO's standard SPI pins (D8–D10). On the XIAO nRF54L15 these are the fixed pins of SPIM00, its high-speed SPI; ESP32 boards can remap SPI, but the nRF54L15 can't. D4/D5 (I²C) and D2 stay free and pass straight through the stacking headers to a sensor board.
 
