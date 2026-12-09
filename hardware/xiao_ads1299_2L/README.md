@@ -14,8 +14,8 @@ R2.4 keeps R2.3's circuit, pin map, inputs and stacking, and adds the improvemen
 | C8 (DVDD) | 1 µF 0402 | **1 µF 0603** | Same part as C2, C5, C6 and C7. Turned 90° with its own ground via beside it |
 
 **Guard:**
-- **Fill:** both guard pours use the fab's minimum 0.15 mm clearance and width (R2.3 used 0.2 mm), so the guard reaches into narrower gaps. Coverage grows from 131 to 140 mm² on top and from 86 to 96 mm² on the bottom.
-- **Vias:** two new guard vias keep bottom guard strips between the input traces connected instead of being dropped as floating copper. The five remaining strips, about 1 mm² each, are too narrow for a via.
+- **Fill:** both guard pours use the fab's minimum 0.15 mm clearance and width (R2.3 used 0.2 mm), so the guard reaches into narrower gaps. Coverage grows from 131 to 140 mm² on top and from 86 to 97 mm² on the bottom.
+- **Vias:** three new guard vias keep bottom guard strips between the input traces connected instead of being dropped as floating copper. Four strips of about 1 mm² each are left unfilled. One of them, next to J3's IN5P pin, would take a smaller 0.45/0.2 mm via; the other three are under 0.45 mm wide everywhere.
 
 **Layout:**
 - **C1 and C3** sit where they were, on the same traces.
