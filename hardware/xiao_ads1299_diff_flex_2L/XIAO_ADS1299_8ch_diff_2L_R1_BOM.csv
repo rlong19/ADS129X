@@ -8,8 +8,8 @@ D1,1,LED 0603,LED_0603_1608Metric,Bottom (ADS side),Active-low: anode to DVDD; G
 J1,1,1x7 2.54 mm socket/header for XIAO (D0-D6),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
 J2,1,1x7 2.54 mm socket/header for XIAO (5V..D7),PinHeader_1x07_P2.54mm_Vertical,Top (XIAO side),Long-tail stacking header if a 2nd board stacks on it
 J3,1,Hirose FH12-18S-0.5SH(55) (18-pin 0.5 mm FPC/FFC ZIF),Hirose_FH12-18S-0.5SH_1x18-1MP_P0.50mm_Horizontal,Bottom (ADS side),"Input cable; same connector and pinout as the 4-layer flex boards (FLEX18.md). Fits Adafruit 18-pin EYESPI cables"
-J4,1,1x2 2.54 mm pin header,PinHeader_1x02_P2.54mm_Vertical_1.5mm,Fit from the ADS side,"Left edge: pin 1 GUARD, pin 2 BIASOUT. Trim the tails on the XIAO side"
-J5,1,1x2 2.54 mm pin header,PinHeader_1x02_P2.54mm_Vertical_1.5mm,Fit from the ADS side,"Right edge: pin 1 GUARD, pin 2 BIASINV. Trim the tails on the XIAO side"
+J4,1,1x2 2.54 mm pin header (GUARD / BIASOUT),PinHeader_1x02_P2.54mm_Vertical_1.5mm,Fit from the ADS side,"Left edge: pin 1 GUARD, pin 2 BIASOUT. Trim the tails on the XIAO side"
+J5,1,1x2 2.54 mm pin header (GUARD / BIASINV),PinHeader_1x02_P2.54mm_Vertical_1.5mm,Fit from the ADS side,"Right edge: pin 1 GUARD, pin 2 BIASINV. Trim the tails on the XIAO side"
 JP1-JP5,0,solder jumpers (no part),SJ2,Top (XIAO side),Ship open
 R1,1,10k,R_0603_1608Metric,Bottom (ADS side),CS pull-up
 R2,1,1M,R_0603_1608Metric,Top (XIAO side),Omit on the 2nd board of a stack

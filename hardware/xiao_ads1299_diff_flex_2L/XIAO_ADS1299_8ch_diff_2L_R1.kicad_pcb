@@ -707,7 +707,7 @@
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 69576ad5-cfd0-4210-aa26-86e888590dc3)
     )
-    (fp_text value "1x2 2.54 mm" (at 0 0) (layer "F.Fab") hide
+    (fp_text value "GUARD / BIASOUT" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 6e00ca0c-c1b2-488a-98e0-31060b730fbc)
     )
@@ -724,7 +724,7 @@
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 69576ad5-cfd0-4210-aa26-86e888590dc3)
     )
-    (fp_text value "1x2 2.54 mm" (at 0 0) (layer "F.Fab") hide
+    (fp_text value "GUARD / BIASINV" (at 0 0) (layer "F.Fab") hide
         (effects (font (size 1.27 1.27) (thickness 0.15)))
       (tstamp 6e00ca0c-c1b2-488a-98e0-31060b730fbc)
     )
@@ -1613,7 +1613,7 @@
   (gr_text "U1" (at 0 1) (layer "B.SilkS") (tstamp 7f36ecb9-afa8-4916-96f7-c0817c481d0f)
     (effects (font (size 0.8 0.8) (thickness 0.15)) (justify mirror))
   )
-  (gr_text "BOUT" (at -8.5 14.15) (layer "B.SilkS") (tstamp 9a4d9b52-033b-465e-b5e9-ad9e404e57a7)
+  (gr_text "BOUT" (at -8.5 14) (layer "B.SilkS") (tstamp 9a4d9b52-033b-465e-b5e9-ad9e404e57a7)
     (effects (font (size 0.6 0.6) (thickness 0.12)) (justify mirror))
   )
   (gr_text "D2" (at -9.26 -2.54 90) (layer "B.SilkS") (tstamp 9e5a5d62-8986-41dd-9558-a3f731dec0a4)
@@ -1622,7 +1622,7 @@
   (gr_text "D9" (at 9.26 2.54 90) (layer "B.SilkS") (tstamp a5904cb4-e573-4f5c-941b-fa69434eeeb8)
     (effects (font (size 0.6 0.6) (thickness 0.12)) (justify mirror))
   )
-  (gr_text "BINV" (at 8.5 14.15) (layer "B.SilkS") (tstamp b0b2f68f-cd98-465b-95f8-c0116d839cae)
+  (gr_text "BINV" (at 8.5 14) (layer "B.SilkS") (tstamp b0b2f68f-cd98-465b-95f8-c0116d839cae)
     (effects (font (size 0.6 0.6) (thickness 0.12)) (justify mirror))
   )
   (gr_text "LED" (at 5.15 -6.75) (layer "B.SilkS") (tstamp b4d8eefe-b309-436d-8c85-d3158c9e6c2a)
