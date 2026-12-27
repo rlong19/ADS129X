@@ -8,8 +8,9 @@ The 6-channel version of the [8-channel differential flex board](../xiao_ads1299
 
 - **Chip:** U1 is the ADS1299-6PAG (6 channels, same TQFP-64 package).
 - **Unused chip pins:** pins 1–4 (IN8N … IN7P) are tied to GND (AVSS), as on the [6-channel header board](../xiao_ads1299_6ch_2L). They join a ground patch under the chip, with one via to the top ground.
-- **Flex connector J3:** still the 18-pin FH12-18S-0.5SH(55), so the same cables fit and channels 1–6, SRB1 and SRB2 stay on the same contacts. Contacts 1–4, freed by channels 7 and 8, are now **GUARD**.
-- **Guard:** the bottom guard now fills the space where the channel 7–8 lines ran, and four cable conductors beside IN6N carry guard.
+- **Flex connector J3:** still the 18-pin FH12-18S-0.5SH(55), so the same cables fit and channels 1–6, SRB1 and SRB2 stay on the same contacts. Of the four contacts freed by channels 7 and 8, contact 1 is now **BIASOUT** and contacts 2–4 are **GUARD**.
+- **Guard:** the bottom guard now fills the space where the channel 7–8 lines ran, and three guard conductors in the cable separate BIASOUT from IN6N.
+- **BIASOUT in two places:** on flex contact 1 for the cable, and still on J4 pin 2 for stacking. Guard is likewise on both the cable and J4/J5. **BIASINV** is only on J5, for joining stacked boards; keep it out of cables because it is the bias amplifier's sensitive input.
 
 The board isn't smaller: its width is set by the XIAO pin rows and its length by the flex connector's depth.
 
@@ -17,7 +18,7 @@ The board isn't smaller: its width is set by the XIAO pin rows and its length by
 
 | Contact | Signal | Contact | Signal |
 |---|---|---|---|
-| 1 | GUARD | 10 | IN4P |
+| 1 | BIASOUT | 10 | IN4P |
 | 2 | GUARD | 11 | IN3N |
 | 3 | GUARD | 12 | IN3P |
 | 4 | GUARD | 13 | IN2N |
@@ -28,7 +29,10 @@ The board isn't smaller: its width is set by the XIAO pin rows and its length by
 | 9 | IN4N | 18 | SRB1 |
 
 - **[POGO19](../pogo19_2L):** fits directly; it uses only channels 1–6 of each board.
-- **8-channel sensor shields and [POGO18](../pogo18_2L):** channels 7 and 8 would land on guard. Leave those electrodes off. **Don't** connect a shield whose channel 7–8 lines are driven by active electrodes: they would drive the guard.
+- **8-channel sensor shields and [POGO18](../pogo18_2L):** channels 7 and 8 would land on guard and, for IN8N (contact 1), on BIASOUT. Leave those electrodes off. **Don't** connect a shield whose channel 7–8 lines are driven by active electrodes: they would drive the guard and the bias output. POGO18 doesn't use contact 1.
+- **Bias electrode on the cable:** there is no resistor in the BIASOUT line on this board. Fit about 10 kΩ in series at the sensor end before it reaches skin.
+- **Stacks:** BIASOUT is common to all stacked boards through J4, so wire the bias electrode from one cable only.
+- **Foil shield:** tie the cable's foil to guard at one end only.
 
 ## Firmware
 
