@@ -57,6 +57,11 @@ All jumpers ship open. Bridge **only one** chip-select jumper per board.
 
 JP6 and JP7 are on the bottom, so bridge them before stacking.
 
+**Sensor boards (pulse ox, accelerometer) in the same stack:** I²C on D4/D5 is separate from the ADS boards and always free. Some sensor boards also use **D2** for an interrupt (PPG_INT), and D2 is the chip select for board 3:
+- **One or two ADS boards:** D2 is free, so the interrupt can stay there.
+- **Three boards:** disconnect the interrupt from D2 and move it to D6.
+- **Four boards:** no pin is free for it. Disconnect it and poll the sensor over I²C.
+
 **Firmware:**
 - **All chip selects:** set every CS pin in the stack high before starting SPI.
 - **Clock:** set CLK_EN in CONFIG1 on board 1 only. Leave D1 as an input on the XIAO.
