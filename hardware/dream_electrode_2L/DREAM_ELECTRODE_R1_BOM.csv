@@ -1,0 +1,7 @@
+Refs,Qty,Value / part,Footprint,Side,Note
+H1 H2,0,guard tie holes (no part),1.5 mm plated hole,Through,Solder or stitch the silver cloth to GUARD at one of them
+J3,1,Hirose FH12-18S-0.5SH(55),Hirose_FH12-18S-0.5SH_1x18-1MP_P0.50mm_Horizontal,Top,Use an opposite-side-contact cable such as Adafruit 5462 (50 mm)
+J4,1,JST SM10B-SRSS-TB(LF)(SN),JST SH 10-pin side entry,Bottom,Headband plug; mates with SHR-10V-S-B. Omit if wires are soldered in J6
+J6,0,ten wire holes (no part),"1.2 mm pad, 0.7 mm hole, 1.5 mm pitch",Through,Same signals and order as J4
+JP1 JP2,0,solder jumper (no part),SJ2,Bottom,Ship open
+R1,1,10k 1% 0603,R_0603_1608Metric,Bottom,Series resistor in the right-leg drive line
