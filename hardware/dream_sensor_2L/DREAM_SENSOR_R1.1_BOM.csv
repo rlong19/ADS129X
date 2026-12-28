@@ -6,6 +6,7 @@ J1 J2,2,1x7 2.54 mm pin header or socket,1.0 mm hole,Top,The ADS1299-6 board plu
 J3,1,Hirose FH12-18S-0.5SH(55),Hirose_FH12-18S-0.5SH_1x18-1MP_P0.50mm_Horizontal,Top,Use an opposite-side-contact cable: Adafruit 5462 (50 mm) or Molex 0151660184 (30 mm)
 J4,1,JST SM10B-SRSS-TB(LF)(SN),JST SH 10-pin side entry,Bottom,Headband plug; mates with SHR-10V-S-B
 J5,1,JST SM04B-SRSS-TB(LF)(SN),JST SH 4-pin side entry,Bottom,Pulse ox; Qwiic / STEMMA QT pin order
+J6,0,ten wire holes (no part),"1.2 mm pad, 0.7 mm hole, 1.5 mm pitch",Through,"Same signals and order as J4. For 32 AWG wires, or short wires to a magnetic connector"
 JP1 JP2 JP3,0,solder jumper (no part),SJ2,Bottom,Ship open
 R1,1,10k 1% 0603,R_0603_1608Metric,Bottom,Series resistor in the right-leg drive line
 R2 R3,2,4.7k 0603,R_0603_1608Metric,R2 top / R3 bottom,I2C pull-ups to 3.3 V

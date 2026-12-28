@@ -1,8 +1,8 @@
-# Dream sensor board R1: electrodes, pulse ox and accelerometer, 2-layer
+# Dream sensor board R1.1: electrodes, pulse ox and accelerometer, 2-layer
 
 Sits at the bottom of the stack in the Dreamcatcher headband. The [XIAO-ADS1299-6 flex board R1.1](../xiao_ads1299_6ch_diff_flex_2L) plugs onto it, and a straight 18-pin flex cable joins the two. It connects the six electrodes, reference, right-leg drive and guard to the headband, and carries an I²C pulse ox connector and an accelerometer.
 
-![top and bottom](plots/DREAM_SENSOR_R1_top_bottom.png)
+![top and bottom](plots/DREAM_SENSOR_R1.1_top_bottom.png)
 
 - **Size:** 17.8 × 32.7 mm (0.90 sq in), 2 layers, about $4.51 for three at OSH Park's $5 per square inch.
 - **Board thickness:** order the standard **1.6 mm**, so it doesn't flex.
@@ -39,11 +39,19 @@ Headband                  J4 and J5 plugs face down into it
 | 9 | G | GUARD | Shield |
 | 10 | R | Reference (SRB1) | Forehead or ear clip |
 
+**J6, wire holes:** ten plated holes (1.5 mm pitch, 0.7 mm drill) with the same signals in the same order as J4, marked on both sides. Use either one:
+- **JST cable** in J4, or
+- **wires soldered in J6,** for example 32 AWG silicone, or short wires to a magnetic pogo connector.
+
+Feed wires in from the bottom, solder on the bottom, and trim them flush on top, because the ADS board's flex connector sits just above. Anchor the wires so they can't flex at the joint.
+
 **J5, pulse ox** (Qwiic / STEMMA QT order): 1 GND, 2 3.3 V, 3 SDA, 4 SCL. A MAX30102 is at address 0x57.
 
 **Stack pins used:** GND, 3V3, D4 (SDA), D5 (SCL), and D2 through JP3. The other pins are mechanical only.
 
 **H1, H2:** GUARD holes for the silver cloth. Tie the cloth at one of them only.
+
+**Changed from R1:** J6 added; JP1, JP2 and the H1/H2 guard holes moved. Same size, plugs and pin order.
 
 ## Jumpers (all ship open)
 
@@ -72,4 +80,4 @@ No channel or reference line has a series resistor. Use battery power whenever i
 
 ## Files
 
-`DREAM_SENSOR_R1.kicad_pcb/.kicad_pro/.kicad_sch`, `gerber/`, `DREAM_SENSOR_R1_BOM.csv`, `plots/`. Generate the JLC BOM/CPL files with the KiCad JLC plugin.
+`DREAM_SENSOR_R1.1.kicad_pcb/.kicad_pro/.kicad_sch`, `gerber/`, `DREAM_SENSOR_R1.1_BOM.csv`, `plots/`. Generate the JLC BOM/CPL files with the KiCad JLC plugin.
