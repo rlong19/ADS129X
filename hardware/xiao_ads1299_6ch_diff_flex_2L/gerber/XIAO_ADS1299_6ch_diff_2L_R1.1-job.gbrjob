@@ -5,17 +5,17 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2026-12-27T00:01:57-08:00"
+    "CreationDate": "2026-12-28T01:48:05-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "XIAO_ADS1299_6ch_diff_2L_R1",
+      "Name": "XIAO_ADS1299_6ch_diff_2L_R1.1",
       "GUID": "5849414f-5f41-4445-9331-3239395f3663",
       "Revision": "rev?"
     },
     "Size": {
       "X": 20.1,
-      "Y": 25.15
+      "Y": 25.25
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -24,57 +24,57 @@
   "DesignRules": [
     {
       "Layers": "Outer",
-      "PadToPad": 0.0,
-      "PadToTrack": 0.0,
-      "TrackToTrack": 0.15,
-      "MinLineWidth": 0.15,
-      "TrackToRegion": 0.15,
-      "RegionToRegion": 0.15
+      "PadToPad": 0.1524,
+      "PadToTrack": 0.1524,
+      "TrackToTrack": 0.1524,
+      "MinLineWidth": 0.1524,
+      "TrackToRegion": 0.16,
+      "RegionToRegion": 0.16
     }
   ],
   "FilesAttributes": [
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-F_Cu.gtl",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-B_Cu.gbl",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-F_Paste.gtp",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-B_Paste.gbp",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-F_Silkscreen.gto",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-B_Silkscreen.gbo",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-F_Mask.gts",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-B_Mask.gbs",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "XIAO_ADS1299_6ch_diff_2L_R1-Edge_Cuts.gm1",
+      "Path": "XIAO_ADS1299_6ch_diff_2L_R1.1-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }

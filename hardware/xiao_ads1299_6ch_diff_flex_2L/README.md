@@ -1,25 +1,27 @@
-# XIAO-ADS1299-6 6-channel differential shield, 2-layer, flex input, R1
+# XIAO-ADS1299-6 6-channel differential shield, 2-layer, flex input, R1.1
 
-The 6-channel version of the [8-channel differential flex board](../xiao_ads1299_diff_flex_2L), for the **ADS1299-6**. Everything not listed here is the same: size (**20.0 × 25.05 mm**, 2 layers), circuit, XIAO pin map, solder jumpers, J4/J5 pins, stacking rules and part values.
+A 6-channel, fully differential **ADS1299-6** board for the Seeed XIAO that **stacks up to four high (24 channels)**. It comes from the [8-channel differential flex board](../xiao_ads1299_diff_flex_2L) and keeps its circuit and part values.
 
-![top and bottom](plots/XIAO_ADS1299_6ch_diff_2L_R1_top_bottom.png)
+![top and bottom](plots/XIAO_ADS1299_6ch_diff_2L_R1.1_top_bottom.png)
 
-## What changed from the 8-channel board
+- **Size:** 20.0 × 25.15 mm, 2 layers.
+- **Fabrication:** 6 mil (0.1524 mm) minimum trace and spacing, 0.3 mm drill. This fits OSH Park's 2-layer services, including 2 oz / 0.8 mm. JLCPCB asks for 8 mil on 2 oz copper, so order 1 oz there.
 
-- **Chip:** U1 is the ADS1299-6PAG (6 channels, same TQFP-64 package).
-- **Unused chip pins:** pins 1–4 (IN8N … IN7P) are tied to GND (AVSS), as on the [6-channel header board](../xiao_ads1299_6ch_2L). They join a ground patch under the chip, with one via to the top ground.
-- **Flex connector J3:** still the 18-pin FH12-18S-0.5SH(55), so the same cables fit and channels 1–6, SRB1 and SRB2 stay on the same contacts. Of the four contacts freed by channels 7 and 8, contact 1 is now **BIASOUT** and contacts 2–4 are **GUARD**.
-- **Guard:** the bottom guard now fills the space where the channel 7–8 lines ran, and three guard conductors in the cable separate BIASOUT from IN6N.
-- **BIASOUT in two places:** on flex contact 1 for the cable, and still on J4 pin 2 for stacking. Guard is likewise on both the cable and J4/J5. **BIASINV** is only on J5, for joining stacked boards; keep it out of cables because it is the bias amplifier's sensitive input.
+## What changed from R1
 
-The board isn't smaller: its width is set by the XIAO pin rows and its length by the flex connector's depth.
+- **Chip select for four boards:** JP6 and JP7 (bottom side) add D2 and D6 to the existing D3 and D7.
+- **BIASIN brought out:** on J5 pin 1 (was GUARD) and on flex contact 2 (was GUARD). GUARD still goes through the stack on J4 pin 1.
+- **BIASINV:** still only on J5 pin 2, never on the cable.
+- **OSH Park rules:** input traces and guard gaps widened from 0.15 mm to at least 0.1524 mm, and copper kept at least 0.38 mm from the edge. The board is 0.1 mm longer for this.
 
-## Flex connector J3 (18 pins, 0.5 mm, ADS side)
+**Don't stack it with other board types.** On R1, the 8-channel flex board, POGO18 R2 and POGO19 R1, the J5 pin 1 position is GUARD, which would tie BIASIN to guard. If you must combine them, leave that pin out.
 
-| Contact | Signal | Contact | Signal |
+## Connections
+
+| Flex contact (J3) | Signal | Flex contact | Signal |
 |---|---|---|---|
 | 1 | BIASOUT | 10 | IN4P |
-| 2 | GUARD | 11 | IN3N |
+| 2 | BIASIN | 11 | IN3N |
 | 3 | GUARD | 12 | IN3P |
 | 4 | GUARD | 13 | IN2N |
 | 5 | IN6N | 14 | IN2P |
@@ -28,31 +30,71 @@ The board isn't smaller: its width is set by the XIAO pin rows and its length by
 | 8 | IN5P | 17 | SRB2 |
 | 9 | IN4N | 18 | SRB1 |
 
-- **[POGO19](../pogo19_2L):** fits directly; it uses only channels 1–6 of each board.
-- **8-channel sensor shields and [POGO18](../pogo18_2L):** channels 7 and 8 would land on guard and, for IN8N (contact 1), on BIASOUT. Leave those electrodes off. **Don't** connect a shield whose channel 7–8 lines are driven by active electrodes: they would drive the guard and the bias output. POGO18 doesn't use contact 1.
-- **Bias electrode on the cable:** there is no resistor in the BIASOUT line on this board. Fit about 10 kΩ in series at the sensor end before it reaches skin.
-- **Stacks:** BIASOUT is common to all stacked boards through J4, so wire the bias electrode from one cable only.
+| Through pins | Pin 1 | Pin 2 |
+|---|---|---|
+| J4 (left) | GUARD | BIASOUT |
+| J5 (right) | BIASIN | BIASINV |
+
+| XIAO pin | Use | XIAO pin | Use |
+|---|---|---|---|
+| D0 | DRDY (JP4) | D6 | CS, board 4 (JP7) |
+| D1 | shared ADS clock (JP2) | D7 | CS, board 2 (JP5) |
+| D2 | CS, board 3 (JP6) | D8 | SCK |
+| D3 | CS, board 1 (JP1) | D9 | MISO |
+| D4, D5 | free: I²C for sensors | D10 | MOSI |
+
+## Stacking
+
+All jumpers ship open. Bridge **only one** chip-select jumper per board.
+
+| Board | Chip select | DRDY (JP4) | CLK (JP2) | EXT (JP3) | R2, C9, R3, C10 |
+|---|---|---|---|---|---|
+| Single board | 1 (JP1) | bridge | open | open | fit |
+| Stack, board 1 | 1 (JP1) | bridge | bridge | open | fit |
+| Stack, board 2 | 2 (JP5) | open | bridge | bridge | leave off |
+| Stack, board 3 | 3 (JP6) | open | bridge | bridge | leave off |
+| Stack, board 4 | 4 (JP7) | open | bridge | bridge | leave off |
+
+JP6 and JP7 are on the bottom, so bridge them before stacking.
+
+**Firmware:**
+- **All chip selects:** set every CS pin in the stack high before starting SPI.
+- **Clock:** set CLK_EN in CONFIG1 on board 1 only. Leave D1 as an input on the XIAO.
+- **Start together:** pull all CS lines low, send START, then read the boards one at a time after board 1's DRDY.
+- **Bias amplifier:** on for board 1 only (PD_BIAS = 0 on the others). The other boards' BIAS_SENS channels still reach it through BIASINV.
+- **SPI speed:** a four-board stack hasn't been tested. Start near 4 MHz and raise it.
+- **Samples:** 21 bytes per board (3 status + 6 × 3). Four boards at 250 SPS make 21 kB/s.
+
+**Reference:** SRB1 and SRB2 are not on the stacking pins. Join the boards' reference lines at the cable end.
+
+## Options at the cable end
+
+- **Right-leg drive electrode:** contact 1 (BIASOUT) through about 10 kΩ at the sensor end. There is no series resistor on this board.
+- **Drive through any electrode:** also join contact 1 to contact 2 (BIASIN) through about 10 kΩ. Setting a channel's MUX bits to 110 (positive pin) or 111 (negative pin) then sends the drive out of that electrode. In a stack, one such link serves every board through J5. Take that channel out of BIAS_SENSP/N first. Don't use 111 with SRB1 on, because it would drive the reference.
+- **Reference chosen in software:** join contacts 17 and 18 (SRB2 to SRB1), turn on SRB1, then set the SRB2 bit on the channel whose positive electrode is to be the reference.
 - **Foil shield:** tie the cable's foil to guard at one end only.
 
-## Firmware
+## Notes
 
-- The device ID register reads 6 channels, and each sample is 3 status bytes + 6 × 3 data bytes = **21 bytes** (27 on the 8-channel chip).
-- **Fitting an 8-channel ADS1299IPAG instead:** it works, with 27-byte samples. Power down channels 7 and 8 (CH7SET = CH8SET = 0x81), because their inputs are grounded.
+- **Unused chip pins:** 1–4 (channels 7–8 on the 8-channel part) are tied to GND (AVSS).
+- **8-channel ADS1299IPAG:** also fits. Samples become 27 bytes; power down channels 7 and 8 (0x81), because their inputs are grounded.
+- **8-channel sensor shields:** contacts 1–4 are channels 7–8 there. Don't connect one whose channel 7–8 lines are driven by active electrodes.
 
 ## Checks
 
-- **Design rules:** no clearance errors and nothing unconnected. The only notes are the same library-footprint and silkscreen notes as on the 8-channel board.
-- **Guard and ground:** every filled area connects to its net.
-- **Vias:** `tools/check_via_in_pad.py` finds no via in any part pad.
-- **Schematic:** drawn from the board; its netlist matches the PCB net for net.
+- **Design rules (6 mil, 0.381 mm copper to edge):** no clearance errors, nothing unconnected. What remains is library-name notes and four silkscreen lines clipped by solder mask.
+- **Ground and guard:** every filled area is joined to its net.
+- **Vias:** none in a part pad.
+- **Schematic:** its netlist matches the PCB net for net.
+- **Not yet built or tested.**
 
 ## Files
 
 | File | Contents |
 |---|---|
-| `XIAO_ADS1299_6ch_diff_2L_R1.kicad_pcb` / `.kicad_pro` / `.kicad_sch` | KiCad 7 board, rules and schematic |
+| `XIAO_ADS1299_6ch_diff_2L_R1.1.kicad_pcb` / `.kicad_pro` / `.kicad_sch` | KiCad 7 board, rules and schematic |
 | `gerber/` | Gerbers and drill file |
-| `XIAO_ADS1299_6ch_diff_2L_R1_BOM.csv` | Bill of materials |
+| `XIAO_ADS1299_6ch_diff_2L_R1.1_BOM.csv` | Bill of materials |
 | `plots/` | Both sides, copper by net, schematic |
 
 Generate the JLC BOM/CPL files with the KiCad JLC plugin.
