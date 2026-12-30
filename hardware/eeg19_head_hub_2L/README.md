@@ -6,6 +6,7 @@ Joins three [XIAO-ADS1299-6 boards R1.1](../xiao_ads1299_6ch_diff_flex_2L) into 
 
 - **Size:** 20.0 × 45.5 mm (1.41 sq in), 2 layers, rounded corners. About $7 for three at OSH Park's $5 per square inch.
 - **Channels:** 18, each measured against Cz.
+- **Guard:** poured on both sides around every trace and stitched with vias across the whole board. The smallest vias are 0.508 mm with a 0.254 mm hole, OSH Park's 2-layer minimum.
 - **Pins:** 1.0 mm holes for wires or single 0.64 mm square pins. The pins follow the head, not a 2.54 mm grid, so header strips don't fit.
 
 ## Channel map
