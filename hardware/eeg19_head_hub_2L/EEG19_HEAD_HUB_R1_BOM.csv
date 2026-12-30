@@ -1,0 +1,5 @@
+Refs,Qty,Value / part,Footprint,Side,Note
+J1 J2 J3,3,Hirose FH12-18S-0.5SH(55),Hirose_FH12-18S-0.5SH_1x18-1MP_P0.50mm_Horizontal,Top,Use opposite-side-contact cables such as Adafruit 5462 (50 mm)
+R1,1,10k 1% 0603,R_0603_1608Metric,Top,Series resistor in the right-leg drive line
+JP1 JP2,0,solder jumper (no part),SJ2,Top,Ship open
+E1-E23,0,electrode holes (no part),"1.6 mm pad, 1.0 mm hole",Through,Solder wires or single 0.64 mm square pins
