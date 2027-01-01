@@ -18,7 +18,7 @@ Each channel is a true pair, so nothing has to be subtracted in software.
 | CH3 | C4 | M1 | Sleep spindles |
 | CH4 | O2 | M1 | Alpha |
 | CH5 | E1 | M2 | Left eye |
-| CH6 | Chin1 | Chin2 | Chin muscle tone |
+| CH6 | Chin1 | ChinZ | Chin muscle tone |
 
 **Backups:** the manual also lists F3-M2, C3-M2 and O1-M2 as backups. Six channels leave no room to record them at the same time.
 
@@ -28,7 +28,7 @@ Each channel is a true pair, so nothing has to be subtracted in software.
 
 | Row | Left side | Right side |
 |---|---|---|
-| 1 | Chin2 | E2 |
+| 1 | ChinZ | E2 |
 | 2 | Chin1 | F4 |
 | 3 | E1 | C4 |
 | 4 | RLD (drive) | M2 |
@@ -37,12 +37,15 @@ Each channel is a true pair, so nothing has to be subtracted in software.
 **Where they go**
 - **M1, M2:** the bone behind the left and right ears.
 - **E1:** 1 cm out from and 1 cm below the outer corner of the left eye. **E2:** 1 cm out from and 1 cm above the outer corner of the right eye.
-- **Chin1, Chin2:** on and under the chin. See the AASM manual for exact chin positions. Swapping the two only flips the sign.
+- **ChinZ:** midline, 1 cm above the lower edge of the jawbone. **Chin1:** 2 cm below that edge and 2 cm to the left of the midline. Swapping the two only flips the sign.
+- **Chin2 (spare):** same as Chin1 but on the right. The manual places it as a backup. There is no eleventh lead position, so if Chin1 fails, plug the Chin2 lead into the Chin1 position.
 - **RLD:** anywhere convenient on the forehead.
 
 The plugs are the same as on the [lead hub](../eeg19_lead_hub_2L): signal is the male pin on the board and the **female** crimp on the lead, guard is the reverse. Read that page for pin heights and how to finish the shield. The plastic goes on the bottom, and the pin tails are soldered and trimmed on the top.
 
 **G** is a guard pad for the silver cloth. Tie the wire down so it can't peel the pad off. **BIN (JP1)** joins BIASIN to the drive line after R1 (10 kΩ) and ships open.
+
+**Electrodes:** gold cup or silver-silver chloride both work. Use the same metal for every electrode, including RLD. Aim for 5 kΩ or less on EEG and eye leads, 10 kΩ or less on the chin. Keep collodion away from the eyes.
 
 ## Mounting and cable
 
