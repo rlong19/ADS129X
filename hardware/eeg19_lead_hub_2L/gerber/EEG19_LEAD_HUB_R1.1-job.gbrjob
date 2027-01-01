@@ -5,11 +5,11 @@
       "Application": "Pcbnew",
       "Version": "7.0.11+dfsg-1build4"
     },
-    "CreationDate": "2027-01-01T01:48:40-08:00"
+    "CreationDate": "2027-01-01T02:18:13-08:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "EEG19_LEAD_HUB_R1",
+      "Name": "EEG19_LEAD_HUB_R1.1",
       "GUID": "45454731-395f-44c4-9541-445f4855425f",
       "Revision": "rev?"
     },
@@ -34,47 +34,47 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "EEG19_LEAD_HUB_R1-F_Cu.gtl",
+      "Path": "EEG19_LEAD_HUB_R1.1-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-B_Cu.gbl",
+      "Path": "EEG19_LEAD_HUB_R1.1-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-F_Paste.gtp",
+      "Path": "EEG19_LEAD_HUB_R1.1-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-B_Paste.gbp",
+      "Path": "EEG19_LEAD_HUB_R1.1-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-F_Silkscreen.gto",
+      "Path": "EEG19_LEAD_HUB_R1.1-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-B_Silkscreen.gbo",
+      "Path": "EEG19_LEAD_HUB_R1.1-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-F_Mask.gts",
+      "Path": "EEG19_LEAD_HUB_R1.1-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-B_Mask.gbs",
+      "Path": "EEG19_LEAD_HUB_R1.1-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "EEG19_LEAD_HUB_R1-Edge_Cuts.gm1",
+      "Path": "EEG19_LEAD_HUB_R1.1-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }
