@@ -1,10 +1,10 @@
 # EEG19 lead hub R1: three flex cables to 20 shielded plug-in leads, 2-layer
 
-Joins three [XIAO-ADS1299-6 boards R1.1](../xiao_ads1299_6ch_diff_flex_2L) into one 19-electrode EEG, like the [head hub](../eeg19_head_hub_2L), but each electrode lead is shielded and unplugs on its own. The head drawing (seen from above, nose toward the cables) is a guide. The leads plug in along both sides.
+Joins three [XIAO-ADS1299-6 boards R1.1](../xiao_ads1299_6ch_diff_flex_2L) into one 19-electrode EEG, like the [head hub](../eeg19_head_hub_2L), but each electrode lead is shielded and unplugs on its own. The ribbon cables plug in on the **top**. The leads plug in on the **bottom**, along both sides of a head drawing. Looking at the bottom with the nose up, left is on your left.
 
 ![top and bottom](plots/EEG19_LEAD_HUB_R1_top_bottom.png)
 
-- **Size:** 27.9 × 42.7 mm (1.85 sq in), 2 layers. About $9.25 for three at OSH Park's $5 per square inch.
+- **Size:** 27.0 × 27.7 mm (1.16 sq in), 2 layers. About $5.80 for three at OSH Park's $5 per square inch.
 - **Channels:** 18, each measured against Cz.
 - **Guard:** poured on both sides and stitched with vias. All 18 channel traces stay on the top layer over an almost solid guard.
 
@@ -12,7 +12,7 @@ Joins three [XIAO-ADS1299-6 boards R1.1](../xiao_ads1299_6ch_diff_flex_2L) into 
 
 | | Signal | Guard |
 |---|---|---|
-| **Board** | Male pin (inner row, SIG) | Female socket (outer row, GRD) |
+| **Board (bottom)** | Male pin (inner row, SIG) | Female socket (outer row, GRD) |
 | **Lead** | Female crimp | Male crimp |
 
 Both crimps go in one 2-position, 2.54 mm housing. One male and one female means a lead can't go in backwards.
@@ -21,19 +21,19 @@ Both crimps go in one 2-position, 2.54 mm housing. One male and one female means
 - Connect the shield at the board end only. At the electrode end, trim it back and cover it so it can't touch skin or the electrode.
 - Keep the unshielded part at the plug under about 10 mm.
 
-**Heights:** the guard socket is 8.5 mm tall, so an ordinary header pin would barely reach the plug. Solder the **short** side of PEC10SAEN into the board. Its tips then stand 15.7 mm above the board and go about 7.2 mm into the plug. Check that depth with your crimps before you build all the leads.
+**Heights:** the guard socket is 8.5 mm tall, so an ordinary header pin would barely reach the plug. Solder the **short** side of PEC10SAEN into the board. Its tips then stand 15.7 mm off the board and go about 7.2 mm into the plug. The plastic goes on the bottom and the soldering is on the top. Trim the tails there, since they stick up about 4 mm beside the ribbon connectors. Check that depth with your crimps before you build all the leads.
 
-## Lead positions, front to back
+## Lead positions, front to back, looking at the bottom
 
 | Row | Left side | Right side |
 |---|---|---|
 | 1 | Fp1 | Fp2 |
 | 2 | F7 | F8 |
 | 3 | F3 | F4 |
-| 4 | Fz | RLD (drive) |
+| 4 | RLD (drive) | Fz |
 | 5 | T3 | T4 |
 | 6 | C3 | C4 |
-| 7 | Cz (reference) | Pz |
+| 7 | Pz | Cz (reference) |
 | 8 | T5 | T6 |
 | 9 | P3 | P4 |
 | 10 | O1 | O2 |
@@ -42,25 +42,24 @@ Both crimps go in one 2-position, 2.54 mm housing. One male and one female means
 
 | Channel | Board 1 (J1) | Board 2 (J2) | Board 3 (J3) |
 |---|---|---|---|
-| CH1 (IN1P) | F7 | Fz | T5 |
-| CH2 (IN2P) | Fp1 | T3 | P3 |
-| CH3 (IN3P) | F3 | C3 | O1 |
-| CH4 (IN4P) | F4 | Pz | O2 |
-| CH5 (IN5P) | Fp2 | C4 | P4 |
-| CH6 (IN6P) | F8 | T4 | T6 |
+| CH1 (IN1P) | Fp2 | Fz | T6 |
+| CH2 (IN2P) | F8 | T4 | P4 |
+| CH3 (IN3P) | F4 | C4 | O2 |
+| CH4 (IN4P) | F3 | Pz | O1 |
+| CH5 (IN5P) | F7 | C3 | P3 |
+| CH6 (IN6P) | Fp1 | T3 | T5 |
 
 T3, T4, T5 and T6 are the older names for T7, T8, P7 and P8. Cz is SRB1 of all three boards. The negative inputs (INxN) are not connected.
 
-**Other holes and jumpers**
-- **G:** guard, for the silver cloth. **SR2:** SRB2 of all three boards. The two large holes fit M2 screws, or a zip tie to hold the cables.
+**Other pads and jumpers, on the bottom**
+- **G:** guard, for the silver cloth. **SR2:** SRB2 of all three boards. Both are surface pads, so tie or glue the wire down so it can't peel the pad off.
 - **SRB (JP1)** joins SRB2 to SRB1. **BIN (JP2)** joins BIASIN to the drive line after R1 (10 kΩ). Both ship open.
 
 ## Cables
 
 - **Type:** 18-pin, 0.5 mm, **opposite-side contacts**, such as Adafruit 5462 (50 mm).
-- **Position:** lay this board **beyond the ribbon end of the stack**, connectors up and cable entries facing the stack. Don't fold it underneath.
+- **Position:** lay this board **beyond the ribbon end of the stack**, ribbon connectors up and cable entries facing the stack. Don't fold it underneath. Leave at least 20 mm below it for the plugs and wires.
 - **Order:** lowest ADS board to BOARD 1, next to BOARD 2, highest to BOARD 3. BOARD 3 is 18 mm farther away than BOARD 1, so measure before relying on 50 mm there.
-- Plug in and latch the ribbons before the leads, while there is room for your fingers.
 
 ## Firmware
 
