@@ -1,0 +1,8 @@
+Refs,Qty,Value / part,Footprint,Side,Note
+J1 J2 J3,3,Hirose FH12-18S-0.5SH(55),Hirose_FH12-18S-0.5SH_1x18-1MP_P0.50mm_Horizontal,Top,Use opposite-side-contact cables such as Adafruit 5462 (50 mm)
+J4 J6,2,Sullins PEC10SAEN,"1x10, 2.54 mm, 1.0 mm holes",Bottom,"Signal pins, DigiKey S1052E-10-ND. Solder the SHORT side into the board so the 13.2 mm side points away from the board"
+J5 J7,2,Sullins PPTC101LFBN-RC,"1x10, 2.54 mm, 1.0 mm holes",Bottom,"Guard sockets, 8.5 mm tall, DigiKey S7008-ND"
+R1,1,10k 1% 0603,R_0603_1608Metric,Bottom,Series resistor in the right-leg drive line
+JP1 JP2,0,solder jumper (no part),SJ2,Bottom,Ship open
+E1 E2,0,wire pads (no part),1.8 mm surface pad,Bottom,E1 = SRB2; E2 = guard for the silver cloth
+(each lead),20,2-position 2.54 mm crimp housing + 1 female crimp + 1 male crimp,,Lead end,"Female = signal, male = shield. For 0.64 mm square pins"
